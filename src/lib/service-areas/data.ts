@@ -583,7 +583,7 @@ export const CITIES: City[] = [
     heroIntro:
       "Milton straddles the Pierce–King county line with quick I-5 access and a tight, established housing stock. Listings here cross-shop against Fife, Edgewood, and Federal Way — we position against all three comp pools at once.",
     activeProjects: 4,
-    neighborhoodDirectory: [],
+    neighborhoodDirectory: ["Town Center"],
     permittingOffice: {
       name: "City of Milton — Community Development",
       url: "https://www.cityofmilton.net/",
@@ -7332,6 +7332,95 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Sumner",
         citySlug: "sumner",
         blurb: "Valley city to the east — Main Street and Sounder access for buyers trading plateau lots for in-town living.",
+      },
+    ],
+    reviews: [],
+  },
+  {
+    slug: "town-center",
+    citySlug: "milton",
+    name: "Town Center",
+    // ZIP 98354 is the City of Milton's ZIP, not Town Center-only. Listings
+    // on this page therefore reflect the wider Milton feed; confirm the
+    // address, zoning, and county on the parcel.
+    zipCodes: ["98354"],
+    // Geo anchor: "Milton Community Park" place node, OpenStreetMap
+    // Nominatim (15th and Milton Way). Not a boundary.
+    geo: { lat: 47.2475912, lng: -122.3161775 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67d9e1a205bd4e3c72c4cae0/67e6a5a683921a019c3e4f3b_1.jpg",
+    heroEyebrow: "Milton · Town Center",
+    introCopy:
+      "Town Center is the heart of Milton along Milton Way — Town Center Mixed Use zoning, Milton Community Park (Triangle Park) at 15th and Milton Way, and Fife Public Schools campuses nearby, where street-level comps beat any citywide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the county assessor",
+      architecturalStyles: ["Single-family and mixed-use (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the county assessor",
+      notes:
+        "This page covers Milton's Town Center Subarea, named in the city's 2024 Comprehensive Plan as the heart of Milton and zoned in part as Town Center Mixed Use (TCMX). ZIP 98354 covers the whole city, not Town Center alone. Milton parcels can sit in Pierce County or King County; confirm the county, zoning, utilities, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "City of Milton — Planning & Community Development",
+        url: "https://www.miltonwa.gov/217/Planning-Community-Development",
+        context: "Planning, permits, and zoning, including Town Center Mixed Use standards, for parcels inside the city.",
+      },
+      {
+        name: "City of Milton — Milton Community Park",
+        url: "https://www.miltonwa.gov/Facilities/Facility/Details/Milton-Community-Park-3",
+        context: "A 10-acre city park, also known as Triangle Park, at 15th and Milton Way, Milton, WA 98354.",
+      },
+      {
+        name: "City of Milton — 2024 Comprehensive Plan, Volume I",
+        url: "https://www.miltonwa.gov/DocumentCenter/View/4690/2024-Comp-Plan-Volume-1",
+        context: "Official plan text calling for development of the Town Center as the heart of Milton, with a mix of housing, jobs, parks, civic space, and retail and cultural amenities.",
+      },
+      {
+        name: "Discovery Primary School — Fife Public Schools",
+        url: "https://discovery.fifeschools.com/about-discovery/our-location",
+        context: "Fife Public Schools campus (grades K-2) at 1205 19th Avenue, Milton, WA 98354 — confirm every school assignment by address.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for the Pierce County portion of Milton. Use the King County Assessor when the parcel sits across the county line.",
+      },
+    ],
+    thoroughfares: [
+      "Milton Way",
+      "15th Ave",
+      "19th Ave",
+      "Laurel St",
+      "I-5",
+    ],
+    landmarks: [
+      "Milton Community Park (Triangle Park)",
+      "Hill Tower Park",
+      "Discovery Primary School",
+      "City Hall",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Milton Town Center via SR-410 and Meridian (SR-161), or via SR-167 to Milton Way. Arterial traffic on Milton Way and school-zone timing near 19th Avenue change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Milton (City)",
+        citySlug: "milton",
+        blurb: "The compact city that hosts Town Center — a helpful citywide view before you zoom into Milton Way streets.",
+      },
+      {
+        name: "Edgewood",
+        citySlug: "edgewood",
+        blurb: "The next city east of Milton, for buyers comparing Town Center lots with plateau streets and Jovita.",
+      },
+      {
+        name: "Federal Way",
+        citySlug: "federal-way",
+        blurb: "The larger city to the north, across the King County line, for buyers comparing Milton Town Center with Federal Way hubs.",
+      },
+      {
+        name: "Puyallup",
+        citySlug: "puyallup",
+        blurb: "The valley city to the south and east, for buyers comparing Town Center living with Puyallup neighborhoods.",
       },
     ],
     reviews: [],
