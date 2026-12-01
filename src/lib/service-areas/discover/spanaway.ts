@@ -2,7 +2,7 @@ import type { ServiceAreaDiscover } from "./types";
 
 export const spanawayDiscover: ServiceAreaDiscover = {
   slug: "spanaway",
-  updatedAt: "2026-11-22",
+  updatedAt: "2026-12-01",
   attractions: [
     {
       name: "Spanaway Park",
@@ -37,6 +37,6 @@ export const spanawayDiscover: ServiceAreaDiscover = {
   ],
   localLivingMarkdown: [
     "Spanaway is unincorporated Pierce County south of Parkland and east of Joint Base Lewis-McChord. Buyers often compare it with [Graham](/service-areas/graham), [Roy](/service-areas/roy), and [South Hill](/service-areas/puyallup/south-hill). Search starts with [Spanaway homes for sale](/listings?city=Spanaway&state=WA).",
-    "Daily life centers on Spanaway Lake, the Pacific Avenue corridor, and Bethel School District campuses. OnSite Real Estate Group confirms the water purveyor, sewer or septic status, and county zoning before pricing each home.",
+    "Daily life centers on [Spanaway Lake](/service-areas/spanaway/spanaway-lake), the Pacific Avenue corridor, and Bethel School District campuses. OnSite Real Estate Group confirms the water purveyor, sewer or septic status, and county zoning before pricing each home.",
   ],
 };
