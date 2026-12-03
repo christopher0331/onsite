@@ -12,6 +12,7 @@
     "test:listing-bathrooms": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-listing-bathrooms.mjs",
     "test:address-search": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-address-search.mjs",
     "test:listing-feed-flags": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-listing-feed-flags.mjs",
+    "test:sold-display": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-sold-display.mjs",
     "test:bot-gate": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-form-bot-gate.mjs",
     "test:listing-days": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-listing-days.mjs",
     "check:videos": "node scripts/check-youtube-embeds.mjs",
