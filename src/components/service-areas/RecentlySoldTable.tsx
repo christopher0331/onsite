@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { SoldListingRow } from "@/lib/service-area-market";
 import { formatStreetAddressOrUnavailable } from "@/lib/format-address";
-import { displayDaysOnMarket, displaySaleDate, formatFeedDate } from "@/lib/listing-market";
+import { computeDaysActive } from "@/lib/listing-days";
+import { displaySaleDate, formatFeedDate } from "@/lib/listing-market";
+import { getSoldBrokerage } from "@/lib/sold-display";
 
 type Props = {
   cityName: string;
@@ -55,7 +57,7 @@ export default function RecentlySoldTable({
                 <th className="px-5 py-4 font-medium">Address</th>
                 <th className="px-5 py-4 font-medium">Sold price</th>
                 <th className="px-5 py-4 font-medium">$/sqft</th>
-                <th className="px-5 py-4 font-medium">DOM</th>
+                <th className="px-5 py-4 font-medium">Days Active</th>
                 <th className="px-5 py-4 font-medium">Sold date</th>
               </tr>
             </thead>
@@ -65,6 +67,7 @@ export default function RecentlySoldTable({
                   listing.address
                 );
                 const zip = listing.address?.zip;
+                const { listingFirm, buyerFirm } = getSoldBrokerage(listing);
                 return (
                   <tr
                     key={listing.mlsNumber}
@@ -77,11 +80,19 @@ export default function RecentlySoldTable({
                       >
                         {street}
                       </Link>
+                      <span className="ml-2 inline-block rounded-full bg-charcoal/80 px-2 py-0.5 align-middle text-[10px] font-medium uppercase tracking-[0.15em] text-white">
+                        Sold
+                      </span>
                       {zip ? (
                         <span className="block text-[12px] text-charcoal/55 mt-0.5">
                           {zip}
                         </span>
                       ) : null}
+                      <span className="mt-1 block text-[12px] leading-snug text-charcoal/80">
+                        <span className="font-semibold">Listing Brokerage:</span> {listingFirm || "Not provided"}
+                        <br />
+                        <span className="font-semibold">Buyer Brokerage:</span> {buyerFirm || "Not provided"}
+                      </span>
                     </td>
                     <td className="px-5 py-3.5 text-charcoal/85">
                       {formatPrice(listing.soldPrice || listing.listPrice)}
@@ -90,7 +101,7 @@ export default function RecentlySoldTable({
                       {pricePerSqft(listing)}
                     </td>
                     <td className="px-5 py-3.5 text-charcoal/85">
-                      {displayDaysOnMarket(listing) ?? "—"}
+                      {computeDaysActive(listing) ?? "—"}
                     </td>
                     <td className="px-5 py-3.5 text-charcoal/85">
                       {formatFeedDate(displaySaleDate(listing)) ?? "—"}

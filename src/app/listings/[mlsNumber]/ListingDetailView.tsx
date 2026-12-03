@@ -6,7 +6,8 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import dynamic from "next/dynamic";
 import { getListingStatusBadge } from "@/lib/listing-status";
-import { displayDaysOnMarket, displaySaleDate, formatFeedDate } from "@/lib/listing-market";
+import { computeDaysActive, isFirstLookListing } from "@/lib/listing-days";
+import { displaySaleDate, formatFeedDate } from "@/lib/listing-market";
 import { getCitySlugByName } from "@/lib/service-areas/data";
 import { formatStreetAddress } from "@/lib/format-address";
 import { formatBathroomCount, formatBathroomDetail } from "@/lib/format-bathrooms";
@@ -288,7 +289,12 @@ export default function ListingDetailView({
   const priceLabel = isClosedSale ? "Sold Price" : "List Price";
   const priceValue = isClosedSale ? listing.soldPrice || listing.listPrice : listing.listPrice;
   const det = listing.details;
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${street}, ${listing.address.city}, ${listing.address.state} ${listing.address.zip}`)}`;
+  // Never send a hidden street address (InternetAddressDisplayYN=false) to the map link.
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    showAddress
+      ? `${street}, ${listing.address.city}, ${listing.address.state} ${listing.address.zip}`
+      : `${listing.address.city}, ${listing.address.state}`
+  )}`;
   const serviceAreaSlug = getCitySlugByName(listing.address.city);
 
   // Build details rows
@@ -343,11 +349,13 @@ export default function ListingDetailView({
   if (listing.lot?.source) detailRows.push({ label: "Lot Source", value: listing.lot.source });
   if (det.landscapeFeatures) detailRows.push({ label: "Landscaping", value: det.landscapeFeatures });
   if (det.extras) detailRows.push({ label: "Extras", value: det.extras });
-  const marketDays = displayDaysOnMarket(listing, new Date(now));
   const saleDateText = formatFeedDate(displaySaleDate(listing));
-  if (marketDays != null) detailRows.push({ label: "Days on Market", value: marketDays });
-  if (listing.listDate) detailRows.push({ label: "Listed", value: formatDate(listing.listDate) });
-  if (listing.originalPrice && listing.originalPrice !== listing.listPrice) {
+  // NWMLS: "Days Active" via the CDOM formula; First Look hides days + list date.
+  const firstLook = isFirstLookListing(listing);
+  const daysActive = computeDaysActive(listing, now);
+  if (daysActive !== null) detailRows.push({ label: "Days Active", value: daysActive });
+  if (listing.listDate && !firstLook) detailRows.push({ label: "Listed", value: formatDate(listing.listDate) });
+  if (!firstLook && listing.originalPrice && listing.originalPrice !== listing.listPrice) {
     detailRows.push({ label: "Original Price", value: formatPrice(listing.originalPrice) });
   }
 
@@ -454,14 +462,10 @@ export default function ListingDetailView({
           <p className="text-[11px] uppercase tracking-[0.25em] text-white/80">Est. Value</p>
         </div>
       )}
-      {marketDays != null && marketDays > 0 && (
+      {daysActive !== null && (
         <div>
-          <p className="font-serif text-[1.8rem] font-light text-white">
-            {marketDays}
-          </p>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-white/80">
-            {listing.soldPrice ? "Days on Market" : "Days Listed"}
-          </p>
+          <p className="font-serif text-[1.8rem] font-light text-white">{daysActive}</p>
+          <p className="text-[11px] uppercase tracking-[0.25em] text-white/80">Days Active</p>
         </div>
       )}
     </>
@@ -1256,7 +1260,7 @@ export default function ListingDetailView({
                     </div>
 
                     <div className="rounded-2xl border border-charcoal/10 p-6">
-                      <p className="text-[12px] text-charcoal/80 mb-3">Days on Market</p>
+                      <p className="text-[12px] text-charcoal/80 mb-3">Days Active</p>
                       <div className="grid grid-cols-3 gap-2 sm:flex sm:gap-6">
                         {domMths.map((m) => (
                           <div key={m}>
