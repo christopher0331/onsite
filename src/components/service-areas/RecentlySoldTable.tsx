@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { SoldListingRow } from "@/lib/service-area-market";
 import { formatStreetAddressOrUnavailable } from "@/lib/format-address";
-import { displayDaysOnMarket, displaySaleDate, formatFeedDate } from "@/lib/listing-market";
+import { computeDaysActive } from "@/lib/listing-days";
+import { displaySaleDate, formatFeedDate } from "@/lib/listing-market";
 
 type Props = {
   cityName: string;
@@ -55,7 +56,7 @@ export default function RecentlySoldTable({
                 <th className="px-5 py-4 font-medium">Address</th>
                 <th className="px-5 py-4 font-medium">Sold price</th>
                 <th className="px-5 py-4 font-medium">$/sqft</th>
-                <th className="px-5 py-4 font-medium">DOM</th>
+                <th className="px-5 py-4 font-medium">Days Active</th>
                 <th className="px-5 py-4 font-medium">Sold date</th>
               </tr>
             </thead>
@@ -90,7 +91,7 @@ export default function RecentlySoldTable({
                       {pricePerSqft(listing)}
                     </td>
                     <td className="px-5 py-3.5 text-charcoal/85">
-                      {displayDaysOnMarket(listing) ?? "—"}
+                      {computeDaysActive(listing) ?? "—"}
                     </td>
                     <td className="px-5 py-3.5 text-charcoal/85">
                       {formatFeedDate(displaySaleDate(listing)) ?? "—"}

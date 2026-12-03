@@ -39,6 +39,7 @@ const REPLIERS_SEARCH_FIELDS = [
   "raw.PurchaseContractDate",
   "raw.CloseDate",
   "raw.OffMarketDate",
+  "raw.OriginatingSystemModificationTimestamp",
   "raw.MlsStatus",
   "raw.BuyerOfficeName",
   "raw.BuyerAgentFullName",
