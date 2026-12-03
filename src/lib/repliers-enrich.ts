@@ -47,7 +47,7 @@ const REPLIERS_SEARCH_FIELDS = [
   "raw.BuyerAgentOfficePhone",
   "raw.BuyerOfficePhone",
   "raw.CoBuyerOfficeName",
-  "raw.NWM_Bathrooms",
+  "raw.BathroomsTotalInteger",
   "raw.BathroomsFull",
   "raw.BathroomsHalf",
   "raw.BathroomsThreeQuarter",
