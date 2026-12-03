@@ -1,7 +1,11 @@
 import { getListingStatusBadge } from "@/lib/listing-status";
 import type { Metadata } from "next";
 import { formatStreetAddress } from "@/lib/format-address";
-import { formatBathroomCount } from "@/lib/format-bathrooms";
+import {
+  formatBathroomCount,
+  getBathroomBreakdown,
+  getBathroomCount,
+} from "@/lib/format-bathrooms";
 import {
   cityHubPath,
   isListingIndexable,
@@ -78,6 +82,29 @@ export function listingMetaDescription(listing: SeoListing): string {
   return `${facts}. Work with OnSite Real Estate Group — local Lake Tapps / East Pierce agents. Call ${PHONE_DISPLAY} to tour this home.`;
 }
 
+function isLandListing(listing: SeoListing): boolean {
+  const type = (listing.details?.propertyType ?? "").trim().toLowerCase();
+  // Repliers propertyType is "Land" for vacant land; "Manufactured On Land" is a home.
+  return type === "land" || type === "vacant land";
+}
+
+/**
+ * Social share title (og:title / twitter:title), requested by Andre (Dec 2026):
+ * "{price} · {beds} bd Home in {City}, WA | OnSite Real Estate Group", or
+ * "{price} · Land in {City}, WA | …" for land. The <title> tag and H1 keep the
+ * street address; only the share card changes.
+ */
+export function listingShareTitle(listing: SeoListing): string {
+  const a = listing.address ?? {};
+  const det = listing.details ?? {};
+  const price = formatPrice(listing.soldPrice ?? listing.listPrice);
+  const place = [a.city, a.state || "WA"].filter(Boolean).join(", ");
+  const beds = det.numBedrooms && det.numBedrooms > 0 ? `${det.numBedrooms} bd ` : "";
+  const what = isLandListing(listing) ? "Land" : `${beds}Home`;
+  const headline = place ? `${what} in ${place}` : what;
+  return `${price} · ${headline} | ${SITE_BRAND}`;
+}
+
 export function listingNotFoundMetadata(): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
@@ -95,8 +122,6 @@ export function listingDetailMetadata(mlsNumber: string, listing: SeoListing | n
   const a = listing.address ?? {};
   const showAddress = listing.permissions?.displayAddressOnInternet !== "N";
   const street = listingStreetLine(listing);
-  const cityLine = [a.city, a.state, a.zip].filter(Boolean).join(", ");
-  const price = formatPrice(listing.soldPrice ?? listing.listPrice);
   const det = listing.details ?? {};
   const indexable = isListingIndexable(listing);
   const selfUrl = `${SITE_URL}/listings/${encodeURIComponent(mlsNumber)}`;
@@ -111,8 +136,7 @@ export function listingDetailMetadata(mlsNumber: string, listing: SeoListing | n
       : "Home for sale";
   const title = `${tabHeadline} | OnSite Real Estate Group`;
 
-  const shareHeadline = streetAddress ?? (cityLine || "Home for sale");
-  const ogTitle = `${price} · ${shareHeadline} | OnSite Real Estate Group`;
+  const ogTitle = listingShareTitle(listing);
   const description = listingMetaDescription(listing);
   const img = repliersImageUrl(listing.images?.[0], "medium");
 
@@ -147,6 +171,23 @@ export function listingDetailMetadata(mlsNumber: string, listing: SeoListing | n
       description,
       images: img ? [img] : undefined,
     },
+  };
+}
+
+/**
+ * schema.org bathroom properties (mirroring RESO): numberOfBathroomsTotal is the
+ * whole-room count (BathroomsTotalInteger), numberOfFullBathrooms = BathroomsFull,
+ * numberOfPartialBathrooms = half baths. ¾ baths count in the total only; schema.org
+ * has no three-quarter property.
+ */
+function listingJsonLdBathrooms(listing: SeoListing) {
+  const total = getBathroomCount(listing.details, listing.raw);
+  if (total == null || total <= 0) return {};
+  const breakdown = getBathroomBreakdown(listing.raw);
+  return {
+    numberOfBathroomsTotal: total,
+    ...(breakdown && breakdown.full > 0 ? { numberOfFullBathrooms: breakdown.full } : {}),
+    ...(breakdown && breakdown.half > 0 ? { numberOfPartialBathrooms: breakdown.half } : {}),
   };
 }
 
@@ -212,6 +253,7 @@ export function listingJsonLd(mlsNumber: string, listing: SeoListing) {
     ...(det.numBedrooms
       ? { numberOfRooms: det.numBedrooms, numberOfBedrooms: det.numBedrooms }
       : {}),
+    ...listingJsonLdBathrooms(listing),
     ...(price
       ? {
           offers: {
