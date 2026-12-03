@@ -5,8 +5,8 @@ export const spanawayArticle: ServiceAreaArticle = {
   title: "Spanaway Real Estate Guide",
   excerpt:
     "Spanaway is unincorporated Pierce County south of Parkland and east of Joint Base Lewis-McChord — Spanaway Lake, county permitting, water-purveyor and sewer-or-septic checks, and Bethel School District pathways.",
-  updatedAt: "2026-11-22",
-  bodyMarkdown: `Spanaway is a census-designated place in central Pierce County, not a city, with 35,476 residents at the 2020 census according to [Pierce County's community profile](https://www.piercecountywa.gov/DocumentCenter/View/145852/Community-Profile_Spanaway-CDP). It sits south of Parkland and on the east side of Joint Base Lewis-McChord, and it shares a county community plan with Parkland and Midland. Buyers often compare Spanaway with [Graham](/service-areas/graham), [Roy](/service-areas/roy), and [South Hill](/service-areas/puyallup/south-hill). Search starts with [Spanaway homes for sale](/listings?city=Spanaway&state=WA).
+  updatedAt: "2026-12-01",
+  bodyMarkdown: `Spanaway is a census-designated place in central Pierce County, not a city, with 35,476 residents at the 2020 census according to [Pierce County's community profile](https://www.piercecountywa.gov/DocumentCenter/View/145852/Community-Profile_Spanaway-CDP). It sits south of Parkland and on the east side of Joint Base Lewis-McChord, and it shares a county community plan with Parkland and Midland. Inside the community, [Spanaway Lake](/service-areas/spanaway/spanaway-lake) is the feature the plan uses to define Spanaway, with Spanaway Park, Sprinker Recreation Center, and Lake Spanaway Golf Course nearby. Buyers often compare Spanaway with [Graham](/service-areas/graham), [Roy](/service-areas/roy), and [South Hill](/service-areas/puyallup/south-hill). Search starts with [Spanaway homes for sale](/listings?city=Spanaway&state=WA).
 
 ## Permits and the community plan
 

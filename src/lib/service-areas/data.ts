@@ -1203,7 +1203,7 @@ export const CITIES: City[] = [
       "Unincorporated Pierce County beside Spanaway Lake and Joint Base Lewis-McChord — county permits, water-purveyor and sewer-or-septic checks, and Bethel School District pathways come before pricing.",
     // Hidden in CityHero when 0 — no invented project counts for new hubs.
     activeProjects: 0,
-    neighborhoodDirectory: [],
+    neighborhoodDirectory: ["Spanaway Lake"],
     permittingOffice: {
       name: "Pierce County Development Center",
       url: "https://www.piercecountywa.gov/applyforapermit",
@@ -7332,6 +7332,103 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Sumner",
         citySlug: "sumner",
         blurb: "Valley city to the east — Main Street and Sounder access for buyers trading plateau lots for in-town living.",
+      },
+    ],
+    reviews: [],
+  },
+
+  {
+    slug: "spanaway-lake",
+    citySlug: "spanaway",
+    name: "Spanaway Lake",
+    // ZIP 98387 is the Spanaway CDP ZIP, not Spanaway Lake-only. Listings
+    // on this page therefore reflect the wider Spanaway feed; confirm the
+    // address, shoreline standing, and utilities on the parcel.
+    zipCodes: ["98387"],
+    // Geo anchor: "Spanaway Park" place node, OpenStreetMap Nominatim
+    // (14904 Gus G. Bresemann Road S). Not a boundary.
+    geo: { lat: 47.1173362, lng: -122.4456614 },
+    heroImage: "/blog/aerial-pierce-county-suburb-mount-rainier.webp",
+    heroEyebrow: "Spanaway · Spanaway Lake",
+    introCopy:
+      "Spanaway Lake is the feature that defines Spanaway in Pierce County's community plan — a 262-acre lake with Spanaway Park, Sprinker Recreation Center, and Lake Spanaway Golf Course nearby, where street-level comps beat any area-wide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers the Spanaway Lake area in unincorporated Pierce County, as described in the Parkland-Spanaway-Midland Communities Plan. ZIP 98387 covers the wider Spanaway census-designated place, not the lake alone. Confirm shoreline and flood standing, the water purveyor, sewer or septic status, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "Pierce County Parks — Spanaway Park",
+        url: "https://www.piercecountywa.gov/1336/Spanaway-Park",
+        context: "A 135-acre county park at 14904 Gus G. Bresemann Road S, Spanaway, WA 98387, on Spanaway Lake.",
+      },
+      {
+        name: "Pierce County — Parkland-Spanaway-Midland Communities Plan",
+        url: "https://www.piercecountywa.gov/944/Parkland-Spanaway-Midland",
+        context: "County community plan first adopted June 11, 2002, defining Spanaway by the lake and recording the lake as covering 262 acres.",
+      },
+      {
+        name: "Pierce County — Shoreline Master Program",
+        url: "https://www.piercecountywa.gov/956/Shoreline-Master-Program",
+        context: "County shoreline policies and regulations under the Shoreline Management Act, which the community plan applies to Spanaway Lake and associated shorelands.",
+      },
+      {
+        name: "Spanaway Lake High School — Bethel School District",
+        url: "https://slhs.bethelsd.org/welcome/about-us",
+        context: "Bethel School District high school at 1305 168th Street East, Spanaway, WA 98387 — confirm every school assignment by address.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for unincorporated Pierce County, including Spanaway Lake addresses.",
+      },
+    ],
+    thoroughfares: [
+      "Pacific Ave (SR-7)",
+      "176th St E",
+      "Military Road S",
+      "Old Military Road",
+      "Gus G. Bresemann Road S",
+    ],
+    landmarks: [
+      "Spanaway Lake",
+      "Spanaway Park",
+      "Sprinker Recreation Center",
+      "Lake Spanaway Golf Course",
+      "Spanaway Lake High School",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Spanaway Lake via SR-410 and SR-161 or SR-167 to SR-512, then south on Pacific Avenue (SR-7) toward Spanaway Park and Gus G. Bresemann Road S. Traffic on Pacific Avenue, 176th Street East, and Military Road, plus seasonal access changes at Spanaway Park, change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Spanaway (Community)",
+        citySlug: "spanaway",
+        blurb: "The unincorporated community that hosts Spanaway Lake — a helpful area-wide view before you zoom into streets around the lake.",
+      },
+      {
+        name: "Frederickson",
+        citySlug: "graham",
+        neighborhoodSlug: "frederickson",
+        blurb: "The industrial and residential area to the east, reached from the lake on 176th Street East, for buyers comparing Spanaway Lake streets with Frederickson.",
+      },
+      {
+        name: "Graham",
+        citySlug: "graham",
+        blurb: "The larger unincorporated area farther east and south, for buyers comparing lake-area lots with Graham acreage and plateau streets.",
+      },
+      {
+        name: "South Hill",
+        citySlug: "puyallup",
+        neighborhoodSlug: "south-hill",
+        blurb: "The Puyallup plateau community to the east, a common cross-shop off 176th Street East.",
+      },
+      {
+        name: "Tacoma",
+        citySlug: "tacoma",
+        blurb: "The city to the north, for buyers comparing Spanaway Lake living with Tacoma neighborhoods off Pacific Avenue.",
       },
     ],
     reviews: [],

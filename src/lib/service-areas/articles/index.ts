@@ -5,6 +5,7 @@ import { sumnerArticle } from "./sumner";
 import { puyallupArticle } from "./puyallup";
 import { edgewoodArticle } from "./edgewood";
 import { jovitaArticle } from "./jovita";
+import { spanawayLakeArticle } from "./spanaway-lake";
 import { miltonArticle } from "./milton";
 import { auburnArticle } from "./auburn";
 import { buckleyArticle } from "./buckley";
@@ -84,6 +85,7 @@ const ARTICLES: Record<string, ServiceAreaArticle> = {
   [puyallupArticle.slug]: puyallupArticle,
   [edgewoodArticle.slug]: edgewoodArticle,
   [jovitaArticle.slug]: jovitaArticle,
+  [spanawayLakeArticle.slug]: spanawayLakeArticle,
   [miltonArticle.slug]: miltonArticle,
   [auburnArticle.slug]: auburnArticle,
   [buckleyArticle.slug]: buckleyArticle,
