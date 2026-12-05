@@ -15,6 +15,7 @@
     "test:sold-display": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-sold-display.mjs",
     "test:bot-gate": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-form-bot-gate.mjs",
     "test:listing-days": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-listing-days.mjs",
+    "test:open-house-diagnostics": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-open-house-diagnostics.mjs",
     "check:videos": "node scripts/check-youtube-embeds.mjs",
     "test:videos": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-video-uploaddate.mjs"
   },

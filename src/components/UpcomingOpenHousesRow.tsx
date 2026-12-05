@@ -13,6 +13,7 @@ import {
   isOpenHouseLive,
   subscribeMinute,
 } from "@/lib/open-house";
+import { useOpenHouseConsumptionLog } from "@/lib/use-open-house-consumption-log";
 
 const MAX_CARDS = 6;
 
@@ -34,6 +35,7 @@ export default function UpcomingOpenHousesRow({
   renderedAtMs: number;
 }) {
   const now = useSyncExternalStore(subscribeMinute, currentMinute, () => renderedAtMs);
+  useOpenHouseConsumptionLog({ surface: "homepage", renderedAtMs, now, listings });
   const reduceMotion = useReducedMotion();
 
   const cards = listings
