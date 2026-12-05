@@ -6,6 +6,7 @@ import { enrichListingsResponse, repliersListingsUrl, type RepliersRaw } from "@
 import { repliersImageUrl } from "@/lib/repliers-images";
 import { formatStreetAddress } from "@/lib/format-address";
 import { formatBathroomCount } from "@/lib/format-bathrooms";
+import { logOpenHousePayload, logOpenHouseSearchFetch } from "@/lib/open-house-fetch-log";
 import {
   getUpcomingOpenHouses,
   openHouseSortKey,
@@ -107,32 +108,89 @@ function openHouseSearchUrl(params: URLSearchParams) {
   return u.toString();
 }
 
-async function fetchPage(params: URLSearchParams, pageNum: number) {
+type OpenHouseFetchSurface = "homepage" | "open_houses";
+
+async function fetchPage(
+  params: URLSearchParams,
+  pageNum: number,
+  scope: string,
+  surface: OpenHouseFetchSurface
+) {
   const pageParams = new URLSearchParams(params);
   pageParams.set("pageNum", String(pageNum));
-  const res = await fetch(openHouseSearchUrl(pageParams), {
-    headers: {
-      "repliers-api-key": process.env.REPLIERS_API_KEY || "",
-      "Content-Type": "application/json",
-    },
-    next: { revalidate: REPLIERS_REVALIDATE },
+  const url = openHouseSearchUrl(pageParams);
+  const started = Date.now();
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      headers: {
+        "repliers-api-key": process.env.REPLIERS_API_KEY || "",
+        "Content-Type": "application/json",
+      },
+      next: { revalidate: REPLIERS_REVALIDATE },
+    });
+  } catch (error) {
+    logOpenHouseSearchFetch({
+      surface,
+      scope,
+      page: pageNum,
+      url,
+      durationMs: Date.now() - started,
+      res: null,
+      listings: null,
+      errorName: error instanceof Error ? error.name : "Error",
+    });
+    throw error;
+  }
+  const durationMs = Date.now() - started;
+  if (!res.ok) {
+    logOpenHouseSearchFetch({ surface, scope, page: pageNum, url, durationMs, res, listings: null });
+    return null;
+  }
+  let json: { count?: number; listings?: RepliersOpenHouseRow[] };
+  try {
+    json = await res.json();
+  } catch (error) {
+    logOpenHouseSearchFetch({
+      surface,
+      scope,
+      page: pageNum,
+      url,
+      durationMs,
+      res,
+      listings: null,
+      errorName: error instanceof Error ? error.name : "Error",
+    });
+    throw error;
+  }
+  logOpenHouseSearchFetch({
+    surface,
+    scope,
+    page: pageNum,
+    url,
+    durationMs,
+    res,
+    listings: Array.isArray(json?.listings) ? json.listings : [],
   });
-  if (!res.ok) return null;
-  return enrichListingsResponse(await res.json()) as {
+  return enrichListingsResponse(json) as {
     count?: number;
     listings?: RepliersOpenHouseRow[];
   };
 }
 
-async function fetchRows(params: URLSearchParams): Promise<RepliersOpenHouseRow[]> {
+async function fetchRows(
+  params: URLSearchParams,
+  scope: string,
+  surface: OpenHouseFetchSurface
+): Promise<RepliersOpenHouseRow[]> {
   try {
-    const first = await fetchPage(params, 1);
+    const first = await fetchPage(params, 1, scope, surface);
     if (!first) return [];
     const rows = Array.isArray(first.listings) ? [...first.listings] : [];
     const total = typeof first.count === "number" ? first.count : rows.length;
     const pages = Math.min(MAX_PAGES, Math.ceil(total / RESULTS_PER_QUERY));
     for (let pageNum = 2; pageNum <= pages; pageNum++) {
-      const next = await fetchPage(params, pageNum);
+      const next = await fetchPage(params, pageNum, scope, surface);
       if (!next?.listings?.length) break;
       rows.push(...next.listings);
     }
@@ -255,10 +313,11 @@ export const getUpcomingOpenHouseListings = cache(
     const agentIds = ONSITE_LEAD_AGENTS.flatMap((a) => a.boardAgentIds ?? []);
     for (const id of agentIds) agents.append("boardAgentId", id);
 
+    const surface: OpenHouseFetchSurface = mode === "directory" ? "open_houses" : "homepage";
     const results = await Promise.all([
-      fetchRows(eastPierce),
-      fetchRows(brokerage),
-      agentIds.length ? fetchRows(agents) : Promise.resolve([]),
+      fetchRows(eastPierce, "east_pierce", surface),
+      fetchRows(brokerage, "brokerage", surface),
+      agentIds.length ? fetchRows(agents, "lead_agents", surface) : Promise.resolve([]),
     ]);
 
     const buckets: { rows: RepliersOpenHouseRow[]; onsite: boolean }[] = [
@@ -341,6 +400,8 @@ export const getUpcomingOpenHouseListings = cache(
             })
             .slice(0, limit);
 
-    return { listings: picked.map((entry) => entry.card), asOfMs: nowMs };
+    const listings = picked.map((entry) => entry.card);
+    logOpenHousePayload(surface, listings.map((listing) => listing.mlsNumber), nowMs);
+    return { listings, asOfMs: nowMs };
   }
 );

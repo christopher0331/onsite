@@ -15,6 +15,7 @@ import {
   isThisWeekendOpen,
   subscribeMinute,
 } from "@/lib/open-house";
+import { useOpenHouseConsumptionLog } from "@/lib/use-open-house-consumption-log";
 
 export default function OpenHousesBrowser({
   listings,
@@ -24,6 +25,7 @@ export default function OpenHousesBrowser({
   renderedAtMs: number;
 }) {
   const now = useSyncExternalStore(subscribeMinute, currentMinute, () => renderedAtMs);
+  useOpenHouseConsumptionLog({ surface: "open_houses", renderedAtMs, now, listings });
   const cards = useMemo(
     () =>
       listings

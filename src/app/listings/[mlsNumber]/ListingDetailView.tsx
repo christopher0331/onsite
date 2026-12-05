@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -27,6 +27,8 @@ import {
   isOpenHouseLive,
   subscribeMinute,
 } from "@/lib/open-house";
+import { extractFeedTimestamps } from "@/lib/open-house-diagnostics";
+import { useOpenHouseConsumptionLog } from "@/lib/use-open-house-consumption-log";
 
 const Footer = dynamic(() => import("@/components/Footer"));
 const Marquee = dynamic(() => import("@/components/Marquee"), { ssr: false });
@@ -226,6 +228,26 @@ export default function ListingDetailView({
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [dataRefreshedAt] = useState(() => new Date(fetchedAtIso));
   const now = useSyncExternalStore(subscribeMinute, currentMinute, () => Date.parse(fetchedAtIso));
+  const renderedAtMs = Date.parse(fetchedAtIso);
+  const openHouseConsumption = useMemo(
+    () =>
+      listing?.mlsNumber
+        ? [
+            {
+              mlsNumber: listing.mlsNumber,
+              openHouses: listing.openHouse,
+              feedTimestamps: extractFeedTimestamps(listing),
+            },
+          ]
+        : [],
+    [listing]
+  );
+  useOpenHouseConsumptionLog({
+    surface: "listing",
+    renderedAtMs,
+    now,
+    listings: openHouseConsumption,
+  });
 
   const [cityStats, setCityStats] = useState<CityStats | null>(null);
   const [statsEnabled, setStatsEnabled] = useState(false);

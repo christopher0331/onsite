@@ -22,6 +22,7 @@ import {
 } from "@/lib/address-search";
 import { isListingBlockedFromDisplay } from "@/lib/listing-feed-flags";
 import { enrichListing, enrichListingsResponse, repliersListingsUrl } from "@/lib/repliers-enrich";
+import { logListingOpenHouseFetch } from "@/lib/open-house-fetch-log";
 import { isSoldDisplayAuthorized } from "@/lib/sold-display";
 
 const REPLIERS_REVALIDATE = 300;
@@ -68,16 +69,34 @@ async function lookupInner(mlsNumber: string): Promise<ListingLookup> {
   const blocked = (data: unknown) =>
     isListingBlockedFromDisplay(data as Parameters<typeof isListingBlockedFromDisplay>[0]);
 
+  const note = (
+    res: Response,
+    url: string,
+    durationMs: number,
+    attempt: "detail" | "detail_variant" | "search",
+    body: unknown,
+    selected: boolean
+  ) => {
+    logListingOpenHouseFetch({ mls: mlsNumber, attempt, selected, url, durationMs, res, body });
+  };
+
   try {
-    const direct = await fetch(
-      repliersListingsUrl(`/${encodeURIComponent(mlsNumber)}`),
-      fetchOpts()
-    );
+    const directUrl = repliersListingsUrl(`/${encodeURIComponent(mlsNumber)}`);
+    const directStarted = Date.now();
+    const direct = await fetch(directUrl, fetchOpts());
+    const directDuration = Date.now() - directStarted;
     if (direct.ok) {
-      const data = accept(await direct.json());
-      if (!data) return none;
-      return blocked(data) ? { listing: null, gone: true } : { listing: data, gone: false };
+      const body = await direct.json();
+      const data = accept(body);
+      const outcome = !data
+        ? none
+        : blocked(data)
+          ? { listing: null, gone: true }
+          : { listing: data, gone: false };
+      note(direct, directUrl, directDuration, "detail", body, Boolean(outcome.listing));
+      return outcome;
     }
+    note(direct, directUrl, directDuration, "detail", null, false);
 
     if (direct.status !== 404) return none;
 
@@ -90,14 +109,22 @@ async function lookupInner(mlsNumber: string): Promise<ListingLookup> {
       ? Array.from(new Set([prefixed, bare].filter((v) => v && v !== mlsNumber)))
       : [];
     for (const variant of directVariants) {
-      const r = await fetch(repliersListingsUrl(`/${encodeURIComponent(variant)}`), fetchOpts());
+      const variantUrl = repliersListingsUrl(`/${encodeURIComponent(variant)}`);
+      const variantStarted = Date.now();
+      const r = await fetch(variantUrl, fetchOpts());
+      const variantDuration = Date.now() - variantStarted;
       if (r.ok) {
-        const data = accept(await r.json());
+        const body = await r.json();
+        const data = accept(body);
         if (data) {
-          return blocked(data) ? { listing: null, gone: true } : { listing: data, gone: false };
+          const outcome = blocked(data) ? { listing: null, gone: true } : { listing: data, gone: false };
+          note(r, variantUrl, variantDuration, "detail_variant", body, Boolean(outcome.listing));
+          return outcome;
         }
-      } else if (r.status !== 404) {
-        sawError = true;
+        note(r, variantUrl, variantDuration, "detail_variant", body, false);
+      } else {
+        note(r, variantUrl, variantDuration, "detail_variant", null, false);
+        if (r.status !== 404) sawError = true;
       }
     }
 
@@ -117,23 +144,43 @@ async function lookupInner(mlsNumber: string): Promise<ListingLookup> {
         pageSize: "1",
       });
       if (board) p.set("boardId", board);
-      const fallback = await fetch(repliersListingsUrl(`?${p}`), fetchOpts());
+      const searchUrl = repliersListingsUrl(`?${p}`);
+      const searchStarted = Date.now();
+      const fallback = await fetch(searchUrl, fetchOpts());
+      const searchDuration = Date.now() - searchStarted;
       if (fallback.ok) {
         const payload = await fallback.json();
         const hit = Array.isArray(payload?.listings) ? payload.listings[0] : null;
         if (hit) {
           const data = accept(hit);
-          if (data) {
-            return blocked(data) ? { listing: null, gone: true } : { listing: data, gone: false };
-          }
+          const outcome = data
+            ? blocked(data)
+              ? { listing: null, gone: true }
+              : { listing: data, gone: false }
+            : null;
+          note(fallback, searchUrl, searchDuration, "search", hit, Boolean(outcome?.listing));
+          if (outcome) return outcome;
+        } else {
+          note(fallback, searchUrl, searchDuration, "search", null, false);
         }
       } else {
+        note(fallback, searchUrl, searchDuration, "search", null, false);
         sawError = true;
       }
     }
     // Every lookup path answered and none knows this listing: it is no longer in the feed.
     return { listing: null, gone: !sawError };
-  } catch {
+  } catch (error) {
+    logListingOpenHouseFetch({
+      mls: mlsNumber,
+      attempt: "lookup",
+      selected: false,
+      url: "",
+      durationMs: 0,
+      res: null,
+      body: null,
+      errorName: error instanceof Error ? error.name : "Error",
+    });
     return none;
   }
 }
