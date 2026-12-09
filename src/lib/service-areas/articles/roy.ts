@@ -5,8 +5,8 @@ export const royArticle: ServiceAreaArticle = {
   title: "Roy Real Estate Guide",
   excerpt:
     "Roy is a small south Pierce County city beside Joint Base Lewis-McChord — city water, on-site septic on every parcel, SR-507 traffic, the Roy Pioneer Rodeo, and Bethel School District pathways.",
-  updatedAt: "2026-11-22",
-  bodyMarkdown: `Roy is a city of 816 residents at the 2020 census, per [Pierce County's community profile](https://www.piercecountywa.gov/DocumentCenter/View/115365/Community-Profile_Roy-city). The [City of Roy's comprehensive plan](https://cityofroywa.us/wp-content/uploads/2024/04/Comprehensive-Plan-2024-04-05-CompPlan-withAppendices.pdf) says it was founded in 1884 and incorporated in 1908. It sits on the prairie in south Pierce County, and the city's comprehensive plan notes that Joint Base Lewis-McChord borders the town limits. Buyers often compare Roy with [Spanaway](/service-areas/spanaway) and [Graham](/service-areas/graham). Search starts with [Roy homes for sale](/listings?city=Roy&state=WA).
+  updatedAt: "2026-12-09",
+  bodyMarkdown: `Roy is a city of 816 residents at the 2020 census, per [Pierce County's community profile](https://www.piercecountywa.gov/DocumentCenter/View/115365/Community-Profile_Roy-city). The [City of Roy's comprehensive plan](https://cityofroywa.us/wp-content/uploads/2024/04/Comprehensive-Plan-2024-04-05-CompPlan-withAppendices.pdf) says it was founded in 1884 and incorporated in 1908. It sits on the prairie in south Pierce County, and the city's comprehensive plan notes that Joint Base Lewis-McChord borders the town limits. Inside the city, [Roy Town Center](/service-areas/roy/roy-town-center) is the historic core, centered on SR-507 (McNaught Street South and Water Street South). Buyers often compare Roy with [Spanaway](/service-areas/spanaway) and [Graham](/service-areas/graham). Search starts with [Roy homes for sale](/listings?city=Roy&state=WA).
 
 ## Water and septic
 
