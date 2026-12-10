@@ -2,7 +2,7 @@ import type { ServiceAreaDiscover } from "./types";
 
 export const ortingDiscover: ServiceAreaDiscover = {
   slug: "orting",
-  updatedAt: "2026-11-22",
+  updatedAt: "2026-12-07",
   attractions: [
     {
       name: "Foothills Trail — McMillin to Orting",
@@ -36,6 +36,6 @@ export const ortingDiscover: ServiceAreaDiscover = {
   ],
   localLivingMarkdown: [
     "Orting sits where the Puyallup and Carbon rivers meet, south of [Alderton](/service-areas/puyallup/alderton) and [Sumner](/service-areas/sumner) on SR-162. Buyers often compare it with [Bonney Lake](/service-areas/bonney-lake) and [Graham](/service-areas/graham). Search starts with [Orting homes for sale](/listings?city=Orting&state=WA).",
-    "Daily life ties to the Foothills Trail, Orting School District campuses, and city water and sewer. OnSite Real Estate Group confirms utilities, flood status, and lahar evacuation resources early, and prices Orting homes against Orting comps.",
+    "Daily life ties to [Downtown Orting](/service-areas/orting/downtown-orting), the Foothills Trail, Orting School District campuses, and city water and sewer. OnSite Real Estate Group confirms utilities, flood status, and lahar evacuation resources early, and prices Orting homes against Orting comps.",
   ],
 };

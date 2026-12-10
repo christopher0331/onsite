@@ -5,8 +5,8 @@ export const ortingArticle: ServiceAreaArticle = {
   title: "Orting Real Estate Guide",
   excerpt:
     "Orting is the valley city between the Puyallup and Carbon rivers — the Foothills Trail, Orting School District, city water and sewer, and Mount Rainier lahar planning that buyers should understand before they write an offer.",
-  updatedAt: "2026-11-22",
-  bodyMarkdown: `Orting is a city of 9,041 residents at the 2020 census, per [Pierce County's community profile](https://www.piercecountywa.gov/DocumentCenter/View/115376/Community-Profile_Orting-city). It sits in the valley where the Puyallup and Carbon rivers meet, south of [Alderton](/service-areas/puyallup/alderton) and [Sumner](/service-areas/sumner) on SR-162. Buyers often compare it with [Bonney Lake](/service-areas/bonney-lake), [Graham](/service-areas/graham), and east [Puyallup](/service-areas/puyallup). Search starts with [Orting homes for sale](/listings?city=Orting&state=WA).
+  updatedAt: "2026-12-07",
+  bodyMarkdown: `Orting is a city of 9,041 residents at the 2020 census, per [Pierce County's community profile](https://www.piercecountywa.gov/DocumentCenter/View/115376/Community-Profile_Orting-city). It sits in the valley where the Puyallup and Carbon rivers meet, south of [Alderton](/service-areas/puyallup/alderton) and [Sumner](/service-areas/sumner) on SR-162. Inside the city, [Downtown Orting](/service-areas/orting/downtown-orting) is the historic center along Washington Avenue, with Main City Park and the Foothills Trail. Buyers often compare it with [Bonney Lake](/service-areas/bonney-lake), [Graham](/service-areas/graham), and east [Puyallup](/service-areas/puyallup). Search starts with [Orting homes for sale](/listings?city=Orting&state=WA).
 
 ## City services
 

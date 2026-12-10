@@ -8,7 +8,7 @@ import type { City, Neighborhood } from "./types";
  *
  * Adding a city or neighborhood without an entry here fails the build.
  */
-export const SERVICE_AREA_META_UPDATED_AT = "2026-12-01";
+export const SERVICE_AREA_META_UPDATED_AT = "2026-12-07";
 
 const HUB_META: Record<string, string> = {
   auburn:
@@ -168,6 +168,8 @@ const NEIGHBORHOOD_META: Record<string, string> = {
     "Northeast Tacoma homes in ZIP 98422 near Norpoint Park and Browns Point Lighthouse Park. Street-level comps and school diligence, live NWMLS listings.",
   "spanaway/spanaway-lake":
     "Spanaway Lake homes by Spanaway Park in unincorporated 98387. County permits, Bethel schools, live NWMLS listings.",
+  "orting/downtown-orting":
+    "Downtown Orting homes near Main City Park and the Foothills Trail in 98360. City permits, Orting schools, live NWMLS listings.",
 };
 
 function neighborhoodKey(citySlug: string, neighborhoodSlug: string): string {
