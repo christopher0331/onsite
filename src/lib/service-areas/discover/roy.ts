@@ -2,7 +2,7 @@ import type { ServiceAreaDiscover } from "./types";
 
 export const royDiscover: ServiceAreaDiscover = {
   slug: "roy",
-  updatedAt: "2026-11-22",
+  updatedAt: "2026-12-09",
   attractions: [
     {
       name: "Roy Pioneer Rodeo",
@@ -36,6 +36,6 @@ export const royDiscover: ServiceAreaDiscover = {
   ],
   localLivingMarkdown: [
     "Roy is a small south Pierce County city on SR-507, next to Joint Base Lewis-McChord. Buyers often compare it with [Spanaway](/service-areas/spanaway) and [Graham](/service-areas/graham). Search starts with [Roy homes for sale](/listings?city=Roy&state=WA).",
-    "Daily life ties to SR-507, the JBLM Roy Gate, Roy Elementary, and community events like the rodeo. OnSite Real Estate Group confirms the water source and septic records before pricing each Roy home.",
+    "Daily life ties to [Roy Town Center](/service-areas/roy/roy-town-center), SR-507, the JBLM Roy Gate, Roy Elementary, and community events like the rodeo. OnSite Real Estate Group confirms the water source and septic records before pricing each Roy home.",
   ],
 };

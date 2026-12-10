@@ -6,6 +6,7 @@ import { puyallupDiscover } from "./puyallup";
 import { edgewoodDiscover } from "./edgewood";
 import { jovitaDiscover } from "./jovita";
 import { spanawayLakeDiscover } from "./spanaway-lake";
+import { royTownCenterDiscover } from "./roy-town-center";
 import { downtownOrtingDiscover } from "./downtown-orting";
 import { miltonDiscover } from "./milton";
 import { auburnDiscover } from "./auburn";
@@ -87,6 +88,7 @@ const DISCOVER: Record<string, ServiceAreaDiscover> = {
   [edgewoodDiscover.slug]: edgewoodDiscover,
   [jovitaDiscover.slug]: jovitaDiscover,
   [spanawayLakeDiscover.slug]: spanawayLakeDiscover,
+  [royTownCenterDiscover.slug]: royTownCenterDiscover,
   [downtownOrtingDiscover.slug]: downtownOrtingDiscover,
   [miltonDiscover.slug]: miltonDiscover,
   [auburnDiscover.slug]: auburnDiscover,

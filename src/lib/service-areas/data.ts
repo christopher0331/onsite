@@ -1408,7 +1408,7 @@ export const CITIES: City[] = [
       "A small south Pierce County city beside Joint Base Lewis-McChord, incorporated in 1908 — city water, on-site septic, SR-507 traffic, and Bethel School District pathways shape every sale.",
     // Hidden in CityHero when 0 — no invented project counts for new hubs.
     activeProjects: 0,
-    neighborhoodDirectory: [],
+    neighborhoodDirectory: ["Roy Town Center"],
     permittingOffice: {
       name: "City of Roy",
       url: "https://cityofroywa.us/",
@@ -7524,6 +7524,91 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Graham",
         citySlug: "graham",
         blurb: "The unincorporated area to the west and south, for buyers comparing in-town Orting lots with Graham acreage.",
+      },
+    ],
+    reviews: [],
+  },
+
+  {
+    slug: "roy-town-center",
+    citySlug: "roy",
+    name: "Roy Town Center",
+    // ZIP 98580 is the City of Roy's ZIP, not Roy Town Center-only. Listings
+    // on this page therefore reflect the wider Roy feed; confirm the
+    // address, city limits, water source, and septic status on the parcel.
+    zipCodes: ["98580"],
+    // Geo anchor: "Roy City Hall" place node, OpenStreetMap Nominatim
+    // (216 McNaught Road South). The adopted plan lists city hall among
+    // the public uses in the Roy Town Center. Not a boundary.
+    geo: { lat: 47.0030235, lng: -122.5431545 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67d9e1a205bd4e3c72c4cae0/680fe409428a57e5320586a0_1.jpg",
+    heroEyebrow: "Roy · Roy Town Center",
+    introCopy:
+      "Roy Town Center is the historic core of Roy, centered on SR-507 (McNaught Street South and Water Street South) — City Hall, the fire station, and Roy City Park on Muck Creek, where street-level comps beat any citywide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family and small commercial (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers the Roy Town Center, the historic core designated a Center of Local Importance in the City of Roy's 2024 Comprehensive Plan. ZIP 98580 covers the whole city, not the Town Center alone. Confirm city limits, the water source, septic records, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "City of Roy — 2024 Comprehensive Plan (adopted)",
+        url: "https://cityofroywa.us/wp-content/uploads/2025/08/2024-12-09RoyComprehensivePlanAdopted.pdf",
+        context: "Plan adopted December 9, 2024, designating the Roy town center — the historic core — a Center of Local Importance centered on SR-507.",
+      },
+      {
+        name: "City of Roy — History",
+        url: "https://cityofroywa.us/history/",
+        context: "Founded in 1884 and incorporated in 1908. City Hall is at 216 McNaught Road South, Roy, WA 98580.",
+      },
+      {
+        name: "South Pierce Fire & Rescue",
+        url: "https://www.southpiercefire.org/",
+        context: "Fire District 17 serves Roy from its station at 302 McNaught Street.",
+      },
+      {
+        name: "Roy Pioneer Rodeo",
+        url: "https://www.roypioneerrodeo.com/",
+        context: "Association grounds of 15.5 acres at 8710 Higgins Greig Road, outside city limits but in Roy's urban growth area.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for Roy Town Center addresses.",
+      },
+    ],
+    thoroughfares: [
+      "SR-507",
+      "McNaught Street South",
+      "Water Street South",
+      "Warren Street",
+    ],
+    landmarks: [
+      "Roy City Hall",
+      "Roy City Park",
+      "South Pierce Fire & Rescue station",
+      "Historic water tower",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Roy Town Center via SR-410 and SR-512 or I-5 south, then SR-507 through the town center on McNaught Street South and Water Street South toward City Hall. JBLM commute traffic on SR-507, the lack of signalized intersections in town, and event traffic around the rodeo grounds change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Roy (City)",
+        citySlug: "roy",
+        blurb: "The small south Pierce County city that hosts Roy Town Center — a helpful citywide view before you zoom into the historic core.",
+      },
+      {
+        name: "Spanaway",
+        citySlug: "spanaway",
+        blurb: "The unincorporated community to the north, for buyers comparing Roy Town Center lots with Spanaway and Spanaway Lake streets.",
+      },
+      {
+        name: "Graham",
+        citySlug: "graham",
+        blurb: "The larger unincorporated area to the east, for buyers comparing in-town Roy lots with Graham acreage.",
       },
     ],
     reviews: [],
