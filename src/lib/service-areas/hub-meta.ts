@@ -170,6 +170,8 @@ const NEIGHBORHOOD_META: Record<string, string> = {
     "Spanaway Lake homes by Spanaway Park in unincorporated 98387. County permits, Bethel schools, live NWMLS listings.",
   "roy/roy-town-center":
     "Roy Town Center homes on SR-507 near City Hall and Roy City Park in 98580. City water, septic checks, live NWMLS listings.",
+  "orting/downtown-orting":
+    "Downtown Orting homes near Main City Park and the Foothills Trail in 98360. City permits, Orting schools, live NWMLS listings.",
 };
 
 function neighborhoodKey(citySlug: string, neighborhoodSlug: string): string {

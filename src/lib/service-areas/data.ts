@@ -1314,7 +1314,7 @@ export const CITIES: City[] = [
       "The valley city between the Puyallup and Carbon rivers — the Foothills Trail, Orting schools, city water and sewer, and Mount Rainier lahar planning to understand before an offer.",
     // Hidden in CityHero when 0 — no invented project counts for new hubs.
     activeProjects: 0,
-    neighborhoodDirectory: [],
+    neighborhoodDirectory: ["Downtown Orting"],
     permittingOffice: {
       name: "City of Orting",
       url: "https://www.cityoforting.org/",
@@ -7429,6 +7429,101 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Tacoma",
         citySlug: "tacoma",
         blurb: "The city to the north, for buyers comparing Spanaway Lake living with Tacoma neighborhoods off Pacific Avenue.",
+      },
+    ],
+    reviews: [],
+  },
+
+  {
+    slug: "downtown-orting",
+    citySlug: "orting",
+    name: "Downtown Orting",
+    // ZIP 98360 is the City of Orting's ZIP, not Downtown Orting-only. Listings
+    // on this page therefore reflect the wider Orting feed; confirm the
+    // address, zoning, and utilities on the parcel.
+    zipCodes: ["98360"],
+    // Geo anchor: "The Orting City Park, Foothills Trail" place node,
+    // OpenStreetMap Nominatim (Main City Park / trailhead). Not a boundary.
+    geo: { lat: 47.0974677, lng: -122.2046966 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67d9e1a205bd4e3c72c4cae0/67e5f1f692b6e8f42f5bf2a0_1.jpg",
+    heroEyebrow: "Orting · Downtown Orting",
+    introCopy:
+      "Downtown Orting is the city's historic center along Washington Avenue — Main City Park and the Foothills Trail, city permits, and Orting School District campuses nearby, where street-level comps beat any citywide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family and mixed-use (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers Downtown Orting inside the city limits. ZIP 98360 covers the whole city, not downtown alone. Confirm zoning, city water and sewer (including any STEP tank), flood and lahar standing, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "City of Orting — Planning Department",
+        url: "https://www.cityoforting.org/government/community-development-department/planning-department",
+        context: "Planning, land-use review, and the 2024 Comprehensive Plan Periodic Update, adopted December 11, 2024.",
+      },
+      {
+        name: "City of Orting — Main City Park",
+        url: "https://www.cityoforting.org/recreation-events/orting-parks",
+        context: "A community park in the downtown area at 101 and 102 Train St SW, with Foothills Trail access off the main street through town.",
+      },
+      {
+        name: "Pierce County Parks — Foothills Trail (McMillin to Orting)",
+        url: "https://www.piercecountywa.gov/2340/McMillin-to-Orting",
+        context: "A 2.3-mile paved trail section, mostly beside SR-162, with the Orting trailhead in Orting City Park.",
+      },
+      {
+        name: "Orting School District — District and School Directory",
+        url: "https://www.ortingschools.org/district/district-and-school-directory",
+        context: "Official campus addresses, including Orting Elementary School at 316 Washington Ave — confirm every school assignment by address.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for Downtown Orting addresses.",
+      },
+    ],
+    thoroughfares: [
+      "Washington Ave",
+      "Bridge St S",
+      "Train St SW",
+      "SR-162",
+    ],
+    landmarks: [
+      "Main City Park",
+      "Foothills Trail (Orting trailhead)",
+      "Orting City Hall",
+      "Orting Elementary School",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Downtown Orting via SR-410 to SR-162 south through Sumner and McMillin, then into town on Washington Avenue toward Bridge Street South and Train Street SW at Main City Park. Valley traffic on SR-162 and trail or event parking around the park change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Orting (City)",
+        citySlug: "orting",
+        blurb: "The valley city that hosts Downtown Orting — a helpful citywide view before you zoom into Washington Avenue and Train Street.",
+      },
+      {
+        name: "Alderton",
+        citySlug: "puyallup",
+        neighborhoodSlug: "alderton",
+        blurb: "The valley community to the north on SR-162, for buyers comparing downtown lots with Alderton and river-road parcels.",
+      },
+      {
+        name: "Sumner",
+        citySlug: "sumner",
+        blurb: "The valley city farther north, with Main Street and Sounder access, a common cross-shop off SR-162.",
+      },
+      {
+        name: "Bonney Lake",
+        citySlug: "bonney-lake",
+        blurb: "The plateau city to the west, for buyers comparing Downtown Orting living with Bonney Lake neighborhoods.",
+      },
+      {
+        name: "Graham",
+        citySlug: "graham",
+        blurb: "The unincorporated area to the west and south, for buyers comparing in-town Orting lots with Graham acreage.",
       },
     ],
     reviews: [],
