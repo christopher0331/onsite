@@ -5,6 +5,7 @@ import { sumnerArticle } from "./sumner";
 import { puyallupArticle } from "./puyallup";
 import { edgewoodArticle } from "./edgewood";
 import { jovitaArticle } from "./jovita";
+import { edgewoodTownCenterArticle } from "./edgewood-town-center";
 import { spanawayLakeArticle } from "./spanaway-lake";
 import { royTownCenterArticle } from "./roy-town-center";
 import { downtownOrtingArticle } from "./downtown-orting";
@@ -87,6 +88,7 @@ const ARTICLES: Record<string, ServiceAreaArticle> = {
   [puyallupArticle.slug]: puyallupArticle,
   [edgewoodArticle.slug]: edgewoodArticle,
   [jovitaArticle.slug]: jovitaArticle,
+  [edgewoodTownCenterArticle.slug]: edgewoodTownCenterArticle,
   [spanawayLakeArticle.slug]: spanawayLakeArticle,
   [royTownCenterArticle.slug]: royTownCenterArticle,
   [downtownOrtingArticle.slug]: downtownOrtingArticle,

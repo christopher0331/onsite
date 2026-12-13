@@ -8,7 +8,7 @@ import type { City, Neighborhood } from "./types";
  *
  * Adding a city or neighborhood without an entry here fails the build.
  */
-export const SERVICE_AREA_META_UPDATED_AT = "2026-12-09";
+export const SERVICE_AREA_META_UPDATED_AT = "2026-12-13";
 
 const HUB_META: Record<string, string> = {
   auburn:
@@ -64,6 +64,8 @@ const NEIGHBORHOOD_META: Record<string, string> = {
     "Summit homes between Puyallup and Tacoma. Puyallup vs Franklin Pierce schools, sewer vs septic by street in 98373 and 98371, live NWMLS listings.",
   "edgewood/jovita":
     "Jovita, Edgewood homes near Jovita Blvd E and the Interurban Trail. City permits, Fife and Puyallup school checks, live NWMLS listings.",
+  "edgewood/edgewood-town-center":
+    "Edgewood Town Center homes on Meridian Ave E near City Hall and the civic campus. Sewer vs septic checks, live NWMLS listings.",
   "puyallup/north-puyallup":
     "North Puyallup homes on the Puyallup River's north bank across from downtown. City vs county permits and flood-map checks by parcel, live NWMLS listings.",
   "puyallup/alderton":

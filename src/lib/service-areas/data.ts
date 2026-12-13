@@ -495,7 +495,7 @@ export const CITIES: City[] = [
     heroIntro:
       "Edgewood is large-lot living minutes from the valley floor — acreage parcels, equestrian properties, and newer plats sharing the same hilltop. Comp selection here is about lot utility as much as the house itself.",
     activeProjects: 5,
-    neighborhoodDirectory: ["Jovita"],
+    neighborhoodDirectory: ["Jovita", "Edgewood Town Center"],
     permittingOffice: {
       name: "City of Edgewood — Community Development",
       url: "https://www.cityofedgewood.org/",
@@ -7609,6 +7609,98 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Graham",
         citySlug: "graham",
         blurb: "The larger unincorporated area to the east, for buyers comparing in-town Roy lots with Graham acreage.",
+      },
+    ],
+    reviews: [],
+  },
+
+  {
+    slug: "edgewood-town-center",
+    citySlug: "edgewood",
+    name: "Edgewood Town Center",
+    // Edgewood uses both 98371 and 98372 (OpenStreetMap lists Edgewood
+    // City Hall in 98372 and the Nyholm Windmill in 98371). Both ZIPs cover
+    // streets outside Town Center, so listings reflect the wider Edgewood
+    // feed; confirm the parcel is inside the Town Center zone.
+    zipCodes: ["98371", "98372"],
+    // Geo anchor: "Edgewood City Hall" place node, OpenStreetMap Nominatim
+    // (mapped as 2224 104th Avenue East; the city's current address is
+    // 10440 Dom Calata Way E). The 2024 plan places City Hall and the Civic
+    // Campus at the epicenter of Town Center. Not a boundary.
+    geo: { lat: 47.236932, lng: -122.2919208 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67ad0482477bce360af7c269/67e16372192203004a84a865_We%20Help%20You%20Sell%20Your%20Home%20-%20Pierce%20County.jpg",
+    heroEyebrow: "Edgewood · Edgewood Town Center",
+    introCopy:
+      "Edgewood Town Center is the city's designated mixed-use center around Meridian Avenue E (SR-161) and 24th Street E — City Hall and the Civic Campus, the Nyholm Windmill, and newer apartments beside older shops, where street-level comps beat any citywide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Low-rise multi-family and townhomes, single-family homes, and single-story commercial (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers Edgewood Town Center, the designated mixed-use zone the City of Edgewood's 2024 Comprehensive Plan describes around Meridian Avenue and 24th Street East. ZIPs 98371 and 98372 cover more than Town Center, so listings show Edgewood-wide inventory. Confirm Town Center zoning, HOA documents for condos, sewer or septic, the water provider, and school assignment (Puyallup School District or Fife Public Schools) for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "City of Edgewood — 2024 Comprehensive Plan",
+        url: "https://www.edgewoodwa.gov/DocumentCenter/View/3206",
+        context: "Adopted by Ordinance 24-0669 on December 10, 2024. Town Center is a designated mixed-use zone of about 112 acres around Meridian Avenue and 24th Street East, the \"Heart of Edgewood.\"",
+      },
+      {
+        name: "Edgewood City Hall",
+        url: "https://www.edgewoodwa.gov/142/Contact",
+        context: "10440 Dom Calata Way E, Edgewood, WA 98372. The plan places City Hall and the Civic Campus at the epicenter of Town Center.",
+      },
+      {
+        name: "City of Edgewood — Edgewood Community Park",
+        url: "https://www.edgewoodwa.gov/327/Edgewood-Community-Park",
+        context: "Northeast corner of 36th Street East and Meridian Avenue East (SR-161); formally opened in March 2022.",
+      },
+      {
+        name: "City of Edgewood — Building Permits",
+        url: "https://www.edgewoodwa.gov/160/Building-Permits",
+        context: "Building permits, zoning, and critical-areas review for Town Center parcels inside the city limits.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for Edgewood parcels.",
+      },
+    ],
+    thoroughfares: [
+      "Meridian Ave E (SR-161)",
+      "24th St E",
+      "36th St E",
+      "104th Ave E",
+    ],
+    landmarks: [
+      "Edgewood City Hall and Civic Campus",
+      "Nyholm Windmill",
+      "Edgewood Community Park",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Edgewood Town Center via SR-410 and SR-167, then up to the plateau and Meridian Avenue E (SR-161), or across from the valley on Meridian itself. Traffic volume on Meridian Avenue E and access to newer multi-family buildings off the corridor change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Edgewood (City)",
+        citySlug: "edgewood",
+        blurb: "Parent hub — large-lot plateau streets, equestrian acreage, and the same city permitting desk.",
+      },
+      {
+        name: "Jovita",
+        citySlug: "edgewood",
+        neighborhoodSlug: "jovita",
+        blurb: "Historic Edgewood pocket along Jovita Boulevard E and the Interurban Trail trailhead, north of Town Center.",
+      },
+      {
+        name: "Milton",
+        citySlug: "milton",
+        blurb: "Neighboring city to the west — compact streets and I-5 access that buyers often weigh against Edgewood.",
+      },
+      {
+        name: "Puyallup",
+        citySlug: "puyallup",
+        blurb: "Valley city to the south — downtown, Sounder access, and a common cross-shop off the plateau.",
       },
     ],
     reviews: [],
