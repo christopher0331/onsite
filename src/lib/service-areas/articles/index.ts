@@ -7,6 +7,7 @@ import { edgewoodArticle } from "./edgewood";
 import { jovitaArticle } from "./jovita";
 import { edgewoodTownCenterArticle } from "./edgewood-town-center";
 import { spanawayLakeArticle } from "./spanaway-lake";
+import { mountainHighwayTowneCenterArticle } from "./mountain-highway-towne-center";
 import { royTownCenterArticle } from "./roy-town-center";
 import { downtownOrtingArticle } from "./downtown-orting";
 import { miltonArticle } from "./milton";
@@ -90,6 +91,7 @@ const ARTICLES: Record<string, ServiceAreaArticle> = {
   [jovitaArticle.slug]: jovitaArticle,
   [edgewoodTownCenterArticle.slug]: edgewoodTownCenterArticle,
   [spanawayLakeArticle.slug]: spanawayLakeArticle,
+  [mountainHighwayTowneCenterArticle.slug]: mountainHighwayTowneCenterArticle,
   [royTownCenterArticle.slug]: royTownCenterArticle,
   [downtownOrtingArticle.slug]: downtownOrtingArticle,
   [miltonArticle.slug]: miltonArticle,
