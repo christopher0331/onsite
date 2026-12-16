@@ -1203,7 +1203,7 @@ export const CITIES: City[] = [
       "Unincorporated Pierce County beside Spanaway Lake and Joint Base Lewis-McChord — county permits, water-purveyor and sewer-or-septic checks, and Bethel School District pathways come before pricing.",
     // Hidden in CityHero when 0 — no invented project counts for new hubs.
     activeProjects: 0,
-    neighborhoodDirectory: ["Spanaway Lake"],
+    neighborhoodDirectory: ["Spanaway Lake", "Mountain Highway Towne Center"],
     permittingOffice: {
       name: "Pierce County Development Center",
       url: "https://www.piercecountywa.gov/applyforapermit",
@@ -7701,6 +7701,95 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Puyallup",
         citySlug: "puyallup",
         blurb: "Valley city to the south — downtown, Sounder access, and a common cross-shop off the plateau.",
+      },
+    ],
+    reviews: [],
+  },
+
+  {
+    slug: "mountain-highway-towne-center",
+    citySlug: "spanaway",
+    name: "Mountain Highway Towne Center",
+    // ZIP 98387 is the Spanaway CDP ZIP, not Towne Center-only. Listings
+    // on this page therefore reflect the wider Spanaway feed; confirm the
+    // address, zoning, and utilities on the parcel.
+    zipCodes: ["98387"],
+    // Geo anchor: "Spanaway Transit Center" place node, OpenStreetMap
+    // Nominatim (20712 Mountain Highway East). Pierce Transit places the
+    // transit center along Mountain Highway/SR-7 between 204th St. E and
+    // 208th St. E, inside the Spanaway CDP (Census TIGERweb). Not a boundary.
+    geo: { lat: 47.0693098, lng: -122.4165616 },
+    heroImage: "/blog/aerial-pierce-county-suburb-mount-rainier.webp",
+    heroEyebrow: "Spanaway · Mountain Highway Towne Center",
+    introCopy:
+      "Mountain Highway Towne Center is the designated Towne Center around the commercial center on Mountain Highway (SR-7) near 204th Street East in Spanaway — the Spanaway Transit Center, county zoning, and nearby residential streets, where street-level comps beat any area-wide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family homes and commercial uses (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers the Mountain Highway Towne Center, the designated Towne Center that Pierce County's Parkland-Spanaway-Midland Communities Plan locates around the commercial center on Mountain Highway around 204th Street East. ZIP 98387 covers the wider Spanaway census-designated place, not the Towne Center alone. Confirm county zoning, the water purveyor, sewer or septic status, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "Pierce County — Parkland-Spanaway-Midland Communities Plan",
+        url: "https://www.piercecountywa.gov/DocumentCenter/View/38490/ADOPTED-Parkland-Spanaway-Midland-Communities-Plan",
+        context: "Locates the Mountain Highway Towne Center around the existing commercial center on Mountain Highway around 204th Street East, and designates Towne Centers as Centers of Local Importance.",
+      },
+      {
+        name: "Pierce Transit — Spanaway Transit Center",
+        url: "https://piercetransit.org/transit-news/pierce-transit-to-open-spanaway-transit-center-implement-service-change-aug-31/",
+        context: "Opened August 31, 2025, along the Mountain Highway/SR-7 between 204th St. E and 208th St. E.",
+      },
+      {
+        name: "Pierce County Development Center",
+        url: "https://www.piercecountywa.gov/applyforapermit",
+        context: "Zoning, building permits, and site development for unincorporated Spanaway parcels.",
+      },
+      {
+        name: "Bethel School District",
+        url: "https://bethelsd.org/",
+        context: "Headquartered at 516 176th Street East in Spanaway — confirm every school assignment by address.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for unincorporated Pierce County, including Spanaway addresses.",
+      },
+    ],
+    thoroughfares: [
+      "Mountain Highway (SR-7)",
+      "204th St E",
+      "8th Ave E",
+      "208th St E",
+    ],
+    landmarks: [
+      "Spanaway Transit Center",
+      "Mountain Highway commercial center",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Mountain Highway Towne Center via SR-410 and SR-161 or SR-167 to SR-512, then south on Pacific Avenue and Mountain Highway (SR-7) toward 204th Street East. Traffic on SR-7, turning movements at 204th Street East and 8th Avenue East, and bus activity around the Spanaway Transit Center change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Spanaway (Community)",
+        citySlug: "spanaway",
+        blurb: "The unincorporated community that hosts the Mountain Highway Towne Center — a helpful area-wide view before you zoom into streets near 204th Street East.",
+      },
+      {
+        name: "Spanaway Lake",
+        citySlug: "spanaway",
+        neighborhoodSlug: "spanaway-lake",
+        blurb: "The lake area to the north, with Spanaway Park and Sprinker Recreation Center, for buyers comparing Towne Center streets with lake-area homes.",
+      },
+      {
+        name: "Roy",
+        citySlug: "roy",
+        blurb: "The small south Pierce County city to the southwest on SR-507, for buyers comparing Spanaway streets with Roy's historic core.",
+      },
+      {
+        name: "Graham",
+        citySlug: "graham",
+        blurb: "The larger unincorporated area to the east and south, for buyers comparing Towne Center streets with Graham acreage and plateau streets.",
       },
     ],
     reviews: [],
