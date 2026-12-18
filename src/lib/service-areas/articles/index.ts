@@ -10,6 +10,7 @@ import { spanawayLakeArticle } from "./spanaway-lake";
 import { mountainHighwayTowneCenterArticle } from "./mountain-highway-towne-center";
 import { royTownCenterArticle } from "./roy-town-center";
 import { downtownOrtingArticle } from "./downtown-orting";
+import { downtownBuckleyArticle } from "./downtown-buckley";
 import { miltonArticle } from "./milton";
 import { auburnArticle } from "./auburn";
 import { buckleyArticle } from "./buckley";
@@ -94,6 +95,7 @@ const ARTICLES: Record<string, ServiceAreaArticle> = {
   [mountainHighwayTowneCenterArticle.slug]: mountainHighwayTowneCenterArticle,
   [royTownCenterArticle.slug]: royTownCenterArticle,
   [downtownOrtingArticle.slug]: downtownOrtingArticle,
+  [downtownBuckleyArticle.slug]: downtownBuckleyArticle,
   [miltonArticle.slug]: miltonArticle,
   [auburnArticle.slug]: auburnArticle,
   [buckleyArticle.slug]: buckleyArticle,

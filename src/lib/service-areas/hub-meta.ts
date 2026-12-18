@@ -8,7 +8,7 @@ import type { City, Neighborhood } from "./types";
  *
  * Adding a city or neighborhood without an entry here fails the build.
  */
-export const SERVICE_AREA_META_UPDATED_AT = "2026-12-15";
+export const SERVICE_AREA_META_UPDATED_AT = "2026-12-17";
 
 const HUB_META: Record<string, string> = {
   auburn:
@@ -170,6 +170,8 @@ const NEIGHBORHOOD_META: Record<string, string> = {
     "Northeast Tacoma homes in ZIP 98422 near Norpoint Park and Browns Point Lighthouse Park. Street-level comps and school diligence, live NWMLS listings.",
   "spanaway/spanaway-lake":
     "Spanaway Lake homes by Spanaway Park in unincorporated 98387. County permits, Bethel schools, live NWMLS listings.",
+  "buckley/downtown-buckley":
+    "Downtown Buckley homes on historic Main Street near City Hall and the Foothills Trail in 98321. City permits, White River schools, live listings.",
   "spanaway/mountain-highway-towne-center":
     "Mountain Highway Towne Center homes near 204th St E and the Spanaway Transit Center in 98387. County permits, Bethel schools, live listings.",
   "roy/roy-town-center":
