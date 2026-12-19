@@ -9,6 +9,11 @@ import {
 } from "@/lib/listings-api-params";
 import { FEATURE_GROUPS, matchFeaturesInText } from "@/lib/listing-search-terms";
 import { getBathroomCount } from "@/lib/format-bathrooms";
+import {
+  getActiveFallbackListings,
+  matchesFallbackSearchParams,
+  normalizeMlsKey,
+} from "@/lib/fallback-listings";
 
 const PAGE_SIZE = "100";
 const MAX_PAGES = 12; // up to ~1,200 listings per viewport before clustering carries the rest
@@ -167,12 +172,28 @@ export async function GET(req: NextRequest) {
     // The polygon already constrains results to the viewport; this is a safety
     // net against any edge listings Repliers includes outside the exact box.
     const inBoundsAll = mappable.filter((row) => listingInBounds(row, bounds));
+
+    const activeFallbacks = await getActiveFallbackListings(inBoundsAll);
+    const matchingFallbacks = activeFallbacks.filter(
+      (fb) =>
+        matchesFallbackSearchParams(fb, searchParams) &&
+        listingInBounds(fb as unknown as ListingRow, bounds)
+    );
+    const existingKeys = new Set(inBoundsAll.map((r) => normalizeMlsKey(r.mlsNumber)));
+    let addedFallbackCount = 0;
+    for (const fb of matchingFallbacks) {
+      if (!existingKeys.has(normalizeMlsKey(fb.mlsNumber))) {
+        inBoundsAll.unshift(fb as unknown as ListingRow);
+        addedFallbackCount += 1;
+      }
+    }
+
     const inBounds = inBoundsAll.slice(0, MAX_RETURN);
 
     return NextResponse.json({
       listings: inBounds,
       inBoundsCount: inBoundsAll.length,
-      areaTotal: total,
+      areaTotal: total + addedFallbackCount,
       truncated: total > scanned,
     });
   } catch {

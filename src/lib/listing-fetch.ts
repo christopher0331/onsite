@@ -24,6 +24,14 @@ import { isListingBlockedFromDisplay } from "@/lib/listing-feed-flags";
 import { enrichListing, enrichListingsResponse, repliersListingsUrl } from "@/lib/repliers-enrich";
 import { logListingOpenHouseFetch } from "@/lib/open-house-fetch-log";
 import { isSoldDisplayAuthorized } from "@/lib/sold-display";
+import {
+  getActiveFallbackListings,
+  getFallbackListingByMlsNumber,
+  listContainsMls,
+  matchesFallbackOnsiteQuery,
+  matchesFallbackSearchParams,
+  normalizeMlsKey,
+} from "@/lib/fallback-listings";
 
 const REPLIERS_REVALIDATE = 300;
 const SITEMAP_MAX_LISTINGS = 5000;
@@ -59,7 +67,11 @@ export type ListingLookup = {
 
 async function lookupInner(mlsNumber: string): Promise<ListingLookup> {
   const none: ListingLookup = { listing: null, gone: false };
-  if (!mlsNumber || !process.env.REPLIERS_API_KEY) return none;
+  if (!mlsNumber) return none;
+  if (!process.env.REPLIERS_API_KEY) {
+    const fb = getFallbackListingByMlsNumber(mlsNumber);
+    return fb ? { listing: fb as unknown as LookupListing, gone: false } : none;
+  }
 
   const accept = (raw: unknown) => {
     const data = enrichListing(raw as LookupListing);
@@ -168,6 +180,11 @@ async function lookupInner(mlsNumber: string): Promise<ListingLookup> {
         sawError = true;
       }
     }
+    // Temporary fallback while Repliers' NWMLS feed is stalled. Only reached when
+    // Repliers returned 404/no match on every lookup path; once Repliers syncs the
+    // listing, one of the live paths above returns immediately and takes over.
+    const fb = getFallbackListingByMlsNumber(mlsNumber);
+    if (fb) return { listing: fb as unknown as LookupListing, gone: false };
     // Every lookup path answered and none knows this listing: it is no longer in the feed.
     return { listing: null, gone: !sawError };
   } catch (error) {
@@ -334,6 +351,28 @@ async function loadOnsiteListings(opts: {
     ...agentParamSets.map((set) => fetchScope(set.params)),
   ]);
 
+  // Inject any active fallback OnSite listings that Repliers has not synced yet,
+  // deduplicated by normalized MLS# so Repliers automatically takes over on sync.
+  const allLiveOnsite = [...timber, ...agentResults.flat()];
+  const activeFallbacks = await getActiveFallbackListings(allLiveOnsite);
+  for (const fb of activeFallbacks) {
+    const fbRow = fb as unknown as ListingRow;
+    if (
+      matchesFallbackOnsiteQuery(fb, { status, city: opts.city, state, scope: "timber" }) &&
+      !listContainsMls(timber, fb.mlsNumber)
+    ) {
+      timber.push(fbRow);
+    }
+    agentParamSets.forEach((set, i) => {
+      if (
+        matchesFallbackOnsiteQuery(fb, { status, city: opts.city, state, scope: set.agent.key }) &&
+        !listContainsMls(agentResults[i] ?? [], fb.mlsNumber)
+      ) {
+        agentResults[i] = [...(agentResults[i] ?? []), fbRow];
+      }
+    });
+  }
+
   const agentCounts: Record<string, number> = {};
   agentParamSets.forEach((set, i) => {
     agentCounts[set.agent.key] = agentResults[i]?.length ?? 0;
@@ -434,6 +473,7 @@ export async function queryPublicListingsPage(opts: {
   const numPages =
     typeof data.numPages === "number" ? data.numPages : Math.max(1, Math.ceil(count / pageSize));
 
+  let finalCount = count;
   const isDefaultBrowse = page === 1 && !opts.city && (opts.prependOurs ?? true);
   if (isDefaultBrowse) {
     try {
@@ -446,15 +486,30 @@ export async function queryPublicListingsPage(opts: {
       });
       const owner = ours.listings ?? [];
       if (owner.length) {
-        const ownerIds = new Set(owner.map((l) => l.mlsNumber));
-        listings = [...owner, ...listings.filter((l) => !ownerIds.has(l.mlsNumber))];
+        const ownerKeys = new Set(owner.map((l) => normalizeMlsKey(l.mlsNumber)));
+        listings = [...owner, ...listings.filter((l) => !ownerKeys.has(normalizeMlsKey(l.mlsNumber)))];
       }
     } catch {
       // Keep the East Pierce page even if the ours prepend fails.
     }
+  } else if (opts.city) {
+    const sp = new URLSearchParams({ status, state: opts.state || "WA", city: opts.city });
+    const activeFallbacks = await getActiveFallbackListings(listings);
+    const matched = activeFallbacks.filter((fb) => matchesFallbackSearchParams(fb, sp));
+    if (matched.length) {
+      finalCount += matched.length;
+      if (page === 1) {
+        const existingKeys = new Set(listings.map((l) => normalizeMlsKey(l.mlsNumber)));
+        const toAdd = matched
+          .filter((fb) => !existingKeys.has(normalizeMlsKey(fb.mlsNumber)))
+          .map((fb) => fb as unknown as CardListing);
+        listings = [...toAdd, ...listings].slice(0, pageSize);
+      }
+    }
   }
 
-  return { count, numPages, page, listings };
+  const finalNumPages = Math.max(numPages, Math.ceil(finalCount / pageSize));
+  return { count: finalCount, numPages: finalNumPages, page, listings };
 }
 
 type SitemapListing = {

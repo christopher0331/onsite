@@ -23,6 +23,12 @@ import {
   includeAddressHistoryStatuses,
   isHouseNumberSearch,
 } from "@/lib/address-search";
+import {
+  getActiveFallbackListings,
+  getFallbackListingByMlsNumber,
+  matchesFallbackSearchParams,
+  normalizeMlsKey,
+} from "@/lib/fallback-listings";
 
 const REPLIERS_API = "https://api.repliers.io/listings";
 // OnSite operates under the "Timber Real Estate" NWMLS brokerage. Repliers
@@ -91,6 +97,10 @@ export async function GET(req: NextRequest) {
           return NextResponse.json({ count: 1, numPages: 1, page: 1, listings: [listing] });
         }
       }
+    }
+    const fb = getFallbackListingByMlsNumber(search);
+    if (fb) {
+      return NextResponse.json({ count: 1, numPages: 1, page: 1, listings: [fb] });
     }
     return NextResponse.json({ count: 0, numPages: 0, page: 1, listings: [] });
   }
@@ -270,6 +280,45 @@ export async function GET(req: NextRequest) {
           : 0;
       if (fallback.res.ok && fallback.data && fallbackCount > 0) {
         data = fallback.data;
+      }
+    }
+
+    // Inject any active fallback listings that match this query when Repliers
+    // has not yet synced them. Automatically stops once Repliers returns the listing.
+    const currentListings = Array.isArray(data.listings) ? data.listings : [];
+    const activeFallbacks = await getActiveFallbackListings(currentListings);
+    const matchingFallbacks = activeFallbacks.filter((fb) =>
+      matchesFallbackSearchParams(fb, searchParams)
+    );
+    if (matchingFallbacks.length > 0) {
+      const existingKeys = new Set(currentListings.map((l) => normalizeMlsKey(l.mlsNumber)));
+      const newOnes = matchingFallbacks.filter(
+        (fb) => !existingKeys.has(normalizeMlsKey(fb.mlsNumber))
+      );
+      if (newOnes.length > 0) {
+        const pageNum = Math.max(1, Number(page) || 1);
+        const prevCount =
+          typeof (data as { count?: unknown }).count === "number"
+            ? ((data as { count: number }).count ?? currentListings.length)
+            : currentListings.length;
+        const nextCount = prevCount + newOnes.length;
+        (data as { count?: number }).count = nextCount;
+        (data as { numPages?: number }).numPages = Math.max(1, Math.ceil(nextCount / pageSizeNum));
+        if (pageNum === 1) {
+          const combined = [...newOnes, ...currentListings] as Array<
+            Record<string, unknown> & { listPrice?: number; listDate?: string; updatedOn?: string }
+          >;
+          if (sortBy === "listPriceAsc") {
+            combined.sort((a, b) => (Number(a.listPrice) || 0) - (Number(b.listPrice) || 0));
+          } else if (sortBy === "listPriceDesc") {
+            combined.sort((a, b) => (Number(b.listPrice) || 0) - (Number(a.listPrice) || 0));
+          } else if (sortBy === "createdOnAsc") {
+            combined.sort((a, b) => String(a.listDate ?? "").localeCompare(String(b.listDate ?? "")));
+          } else if (sortBy === "updatedOnAsc") {
+            combined.sort((a, b) => String(a.updatedOn ?? "").localeCompare(String(b.updatedOn ?? "")));
+          }
+          data.listings = combined.slice(0, pageSizeNum) as typeof data.listings;
+        }
       }
     }
 
