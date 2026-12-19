@@ -140,7 +140,8 @@ export function listingDetailMetadata(mlsNumber: string, listing: SeoListing | n
 
   const ogTitle = listingShareTitle(listing);
   const description = listingMetaDescription(listing);
-  const img = repliersImageUrl(listing.images?.[0], "medium");
+  const rawImg = repliersImageUrl(listing.images?.[0], "medium");
+  const img = rawImg && rawImg.startsWith("/") ? `${SITE_URL}${rawImg}` : rawImg;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -202,7 +203,8 @@ export function listingJsonLd(mlsNumber: string, listing: SeoListing) {
     : `MLS# ${listing.mlsNumber || mlsNumber}`;
   const description =
     publicDescription(det.description).slice(0, 5000) || listingMetaDescription(listing);
-  const img = repliersImageUrl(listing.images?.[0], "large");
+  const rawImg = repliersImageUrl(listing.images?.[0], "large");
+  const img = rawImg && rawImg.startsWith("/") ? `${SITE_URL}${rawImg}` : rawImg;
   const price = listing.soldPrice ?? listing.listPrice;
   const url = `${SITE_URL}/listings/${encodeURIComponent(mlsNumber)}`;
   const sqft = det.sqft != null ? Number(det.sqft) : NaN;

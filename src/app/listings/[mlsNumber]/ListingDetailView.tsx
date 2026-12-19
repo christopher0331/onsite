@@ -70,6 +70,7 @@ function fmtCompact(n: number) {
 }
 
 export type Listing = {
+  isFallback?: boolean;
   mlsNumber: string;
   status: string;
   lastStatus: string;
@@ -272,7 +273,7 @@ export default function ListingDetailView({
   }, [statsEnabled, listing?.address?.city]);
 
   useEffect(() => {
-    if (!statsEnabled || !listing?.address?.city) return;
+    if (listing?.isFallback || !statsEnabled || !listing?.address?.city) return;
     const params = new URLSearchParams({
       city: listing.address.city,
       chart: "true",
@@ -282,7 +283,7 @@ export default function ListingDetailView({
       .then((r) => r.json())
       .then((data) => setCityStats(data))
       .catch(() => {});
-  }, [statsEnabled, listing?.address?.city, listing?.address?.state]);
+  }, [listing?.isFallback, statsEnabled, listing?.address?.city, listing?.address?.state]);
 
   if (!listing) {
     return (
@@ -1309,7 +1310,7 @@ export default function ListingDetailView({
                   alt="NWMLS Three Trees Logo"
                   width={48}
                   height={48}
-                  className="h-10 w-auto shrink-0 opacity-50"
+                  className="h-10 w-auto shrink-0 self-start object-contain opacity-50"
                 />
               )}
               <div className="space-y-2">

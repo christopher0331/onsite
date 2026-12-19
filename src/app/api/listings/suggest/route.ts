@@ -3,6 +3,11 @@ import { enrichListingsResponse, repliersListingsUrl } from "@/lib/repliers-enri
 import { formatStreetAddress } from "@/lib/format-address";
 import { getBathroomCount } from "@/lib/format-bathrooms";
 import {
+  getActiveFallbackListings,
+  matchesFallbackSuggestQuery,
+  normalizeMlsKey,
+} from "@/lib/fallback-listings";
+import {
   ADDRESS_SEARCH_FIELDS,
   includeAddressHistoryStatuses,
   rankAddressMatch,
@@ -80,6 +85,7 @@ function formatCityLine(a: RepliersAddress | null | undefined): string {
 function firstImage(images: string[] | null | undefined): string | null {
   if (!images?.length) return null;
   const path = images[0];
+  if (path.startsWith("/") && !path.startsWith("//")) return path;
   return path.startsWith("http") ? path : CDN + path;
 }
 
@@ -157,6 +163,19 @@ export async function GET(req: NextRequest) {
   } catch {
     // Network/parse failure — fall through and return whatever we have (likely
     // empty) so the dropdown simply shows no matches rather than erroring.
+  }
+
+  // Include any active fallback listings matching this autocomplete query
+  // when Repliers has not yet synced them.
+  const activeFallbacks = await getActiveFallbackListings(listings);
+  const existingSuggestKeys = new Set(listings.map((l) => normalizeMlsKey(l.mlsNumber)));
+  for (const fb of activeFallbacks) {
+    if (
+      !existingSuggestKeys.has(normalizeMlsKey(fb.mlsNumber)) &&
+      matchesFallbackSuggestQuery(fb, q, state)
+    ) {
+      listings.unshift(fb as unknown as RepliersListing);
+    }
   }
 
   if (addressPlan) {
