@@ -461,7 +461,7 @@ export default async function FeaturedHomeDetailPage({
                 alt="NWMLS Three Trees Logo"
                 width={48}
                 height={48}
-                className="h-10 w-auto shrink-0 opacity-50"
+                className="h-10 w-auto shrink-0 self-start object-contain opacity-50"
               />
               <div className="space-y-2">
                 <p className="text-[12px] text-charcoal/75 font-medium">
