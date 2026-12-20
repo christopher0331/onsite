@@ -754,7 +754,7 @@ export const CITIES: City[] = [
     heroIntro:
       "Buckley is the gateway to the foothills — small-town blocks near downtown, newer plats like Elk Run and Elk Heights, and acreage at the edges. Buyers come for the pace and the Rainier views; we price both honestly.",
     activeProjects: 3,
-    neighborhoodDirectory: ["Elk Run", "Elk Heights"],
+    neighborhoodDirectory: ["Elk Run", "Elk Heights", "Downtown Buckley"],
     permittingOffice: {
       name: "City of Buckley — Planning & Building",
       url: "https://www.cityofbuckley.com/",
@@ -7790,6 +7790,99 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Graham",
         citySlug: "graham",
         blurb: "The larger unincorporated area to the east and south, for buyers comparing Towne Center streets with Graham acreage and plateau streets.",
+      },
+    ],
+    reviews: [],
+  },
+
+  {
+    slug: "downtown-buckley",
+    citySlug: "buckley",
+    name: "Downtown Buckley",
+    // ZIP 98321 is the City of Buckley's ZIP, not Downtown Buckley-only.
+    // Listings on this page therefore reflect the wider Buckley feed;
+    // confirm the address, zoning, and utilities on the parcel.
+    zipCodes: ["98321"],
+    // Geo anchor: "933, Main Street" address node, OpenStreetMap Nominatim.
+    // The City of Buckley lists City Hall at 933 Main St., Buckley, WA 98321.
+    // Not a boundary.
+    geo: { lat: 47.1627898, lng: -122.0255183 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67d9e1a205bd4e3c72c4cae0/680fe409428a57e5320586a0_1.jpg",
+    heroEyebrow: "Buckley · Downtown Buckley",
+    introCopy:
+      "Downtown Buckley is the city's historic Main Street core — City Hall at 933 Main St., Main Street Park off the Foothills Trail, and Heritage Park along the trail, where street-level comps beat any citywide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family, historic commercial, and mixed-use (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers Downtown Buckley, the historic Main Street core the City of Buckley's comprehensive plan describes around Historic Main Street and the Historic Commercial designation. ZIP 98321 covers the whole city, not downtown alone. Confirm zoning, historic-district rules, city water and sewer or well and septic, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "City of Buckley — 2024-2044 Comprehensive Plan",
+        url: "https://www.cityofbuckley.com/DocumentCenter/View/1261/Comprehensive-Plan-Amendment_Adoptedpdf",
+        context: "Describes Buckley's Historic Main Street as one of the few areas with complete sidewalks and access to the interurban trail, many parks, and civic spaces.",
+      },
+      {
+        name: "City of Buckley — Comprehensive Plan page",
+        url: "https://www.cityofbuckley.com/261/Comprehensive-Plan",
+        context: "Lists Historic Commercial among the 2024 future land use designations, preserving the character of Buckley's downtown while allowing mixed-use development.",
+      },
+      {
+        name: "Buckley City Hall",
+        url: "https://www.cityofbuckley.com/",
+        context: "933 Main St., Buckley, WA 98321. Building permits and planning for parcels inside city limits.",
+      },
+      {
+        name: "Pierce County — Foothills Trail",
+        url: "https://www.piercecountywa.gov/1125/Foothills-Trail",
+        context: "Regional trail through Buckley; the city's plan places Main Street Park on downtown's Main Street, right off the Foothills Trail.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for Buckley parcels.",
+      },
+    ],
+    thoroughfares: [
+      "Main St",
+      "SR-410",
+      "River Ave",
+      "Park Ave",
+    ],
+    landmarks: [
+      "Buckley City Hall",
+      "Main Street Park",
+      "Heritage Park",
+      "Foothills Trail",
+      "Buckley Pierce County Library",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Downtown Buckley via SR-410 east through Bonney Lake, then into town toward Main Street and City Hall. Traffic on SR-410, trail users and event parking near the Foothills Trail and Heritage Park, and limited downtown parking change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Buckley (City)",
+        citySlug: "buckley",
+        blurb: "The foothills city that hosts Downtown Buckley — a helpful citywide view before you zoom into Main Street.",
+      },
+      {
+        name: "Elk Run",
+        citySlug: "buckley",
+        neighborhoodSlug: "elk-run",
+        blurb: "A newer Buckley plat, for buyers comparing downtown blocks with contemporary floor plans and HOA design review.",
+      },
+      {
+        name: "Elk Heights",
+        citySlug: "buckley",
+        neighborhoodSlug: "elk-heights",
+        blurb: "A newer Buckley neighborhood, for buyers weighing downtown walkability against newer foothills streets.",
+      },
+      {
+        name: "Bonney Lake",
+        citySlug: "bonney-lake",
+        blurb: "The plateau city to the west on SR-410, a common cross-shop for Buckley buyers.",
       },
     ],
     reviews: [],
