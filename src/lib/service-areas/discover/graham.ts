@@ -2,7 +2,7 @@ import type { ServiceAreaDiscover } from "./types";
 
 export const grahamDiscover: ServiceAreaDiscover = {
   slug: "graham",
-  updatedAt: "2026-11-17",
+  updatedAt: "2026-12-19",
   attractions: [
     {
       name: "Bethel School District",
@@ -54,7 +54,7 @@ export const grahamDiscover: ServiceAreaDiscover = {
     },
   ],
   localLivingMarkdown: [
-    "Graham is unincorporated Pierce County acreage country in ZIP 98338 — larger lots, shops, pasture, and well-and-septic parcels where land and outbuildings drive value as much as finished square footage. Buyers comparing [Graham](/service-areas/graham) with [Buckley](/service-areas/buckley), [Puyallup](/service-areas/puyallup), and the Spanaway area usually weigh [Bethel School District](https://bethelsd.org/) boundaries, rural zoning through [Pierce County Planning & Public Works](https://www.piercecountywa.gov/91/Planning-Public-Works), and whether they want open acreage or a platted community like [The Country](/service-areas/graham/the-country). Everyday utility diligence runs through [Puget Sound Energy](https://www.pse.com/), the [Tacoma–Pierce County Health Department](https://www.tpchd.org/) for wells and septic, and the [Pierce County Assessor-Treasurer](https://www.piercecountywa.gov/91/Assessor---Treasurer) for parcel standing.",
+    "Graham is unincorporated Pierce County acreage country in ZIP 98338 — larger lots, shops, pasture, and well-and-septic parcels where land and outbuildings drive value as much as finished square footage. Buyers comparing [Graham](/service-areas/graham) with [Buckley](/service-areas/buckley), [Puyallup](/service-areas/puyallup), and the Spanaway area usually weigh [Bethel School District](https://bethelsd.org/) boundaries, rural zoning through [Pierce County Planning & Public Works](https://www.piercecountywa.gov/91/Planning-Public-Works), and whether they want open acreage or a platted community like [The Country](/service-areas/graham/the-country). Smaller named communities in the same plan area include [Kapowsin](/service-areas/graham/kapowsin) and [Elk Plain](/service-areas/graham/elk-plain) along SR-7. Everyday utility diligence runs through [Puget Sound Energy](https://www.pse.com/), the [Tacoma–Pierce County Health Department](https://www.tpchd.org/) for wells and septic, and the [Pierce County Assessor-Treasurer](https://www.piercecountywa.gov/91/Assessor---Treasurer) for parcel standing.",
     "Shoppers browsing [Graham homes for sale](/listings?city=Graham&state=WA) typically sort by usable land, shop space, and documentation readiness rather than a single neighborhood average. That parcel-first mindset is how OnSite Real Estate Group underwrites Graham — matching buyers and sellers to the right acreage, utility package, and foothills lifestyle before the listing photo does the talking.",
   ],
 };
