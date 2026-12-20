@@ -43,6 +43,7 @@ import { elkHeightsDiscover } from "./elk-heights";
 import { theCountryDiscover } from "./the-country";
 import { kapowsinDiscover } from "./kapowsin";
 import { fredericksonDiscover } from "./frederickson";
+import { elkPlainDiscover } from "./elk-plain";
 import { ballardDiscover } from "./ballard";
 import { northEndDiscover } from "./north-end";
 import { hilltopDiscover } from "./hilltop";
@@ -127,6 +128,7 @@ const DISCOVER: Record<string, ServiceAreaDiscover> = {
   [theCountryDiscover.slug]: theCountryDiscover,
   [kapowsinDiscover.slug]: kapowsinDiscover,
   [fredericksonDiscover.slug]: fredericksonDiscover,
+  [elkPlainDiscover.slug]: elkPlainDiscover,
   [ballardDiscover.slug]: ballardDiscover,
   [northEndDiscover.slug]: northEndDiscover,
   [hilltopDiscover.slug]: hilltopDiscover,

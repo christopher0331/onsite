@@ -837,7 +837,7 @@ export const CITIES: City[] = [
     heroIntro:
       "Graham is acreage country — unincorporated Pierce County where lot size, outbuildings, and well/septic standing drive value as much as finished square footage. Our comp models here are parcel-first, not house-first.",
     activeProjects: 6,
-    neighborhoodDirectory: ["The Country", "Kapowsin", "Frederickson"],
+    neighborhoodDirectory: ["The Country", "Kapowsin", "Frederickson", "Elk Plain"],
     permittingOffice: {
       name: "Pierce County Planning & Public Works",
       url: "https://www.piercecountywa.gov/91/Planning-Public-Works",
@@ -7790,6 +7790,105 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Graham",
         citySlug: "graham",
         blurb: "The larger unincorporated area to the east and south, for buyers comparing Towne Center streets with Graham acreage and plateau streets.",
+      },
+    ],
+    reviews: [],
+  },
+  {
+    slug: "elk-plain",
+    citySlug: "graham",
+    name: "Elk Plain",
+    // Elk Plain addresses commonly use Spanaway, WA 98387 mail (Elk Plain
+    // School of Choice, 22015 22nd Avenue East, Spanaway, WA 98387, per the
+    // Bethel School District). Listings are fetched by the Graham city feed,
+    // so the listings block shows Graham-wide inventory with the scope note
+    // when no 98387 listing is in that feed.
+    zipCodes: ["98387"],
+    // Geo anchor: Elk Plain CDP centroid point, OpenStreetMap Nominatim
+    // (census boundary). Also inside the Census Elk Plain CDP per TIGERweb.
+    // Not a boundary.
+    geo: { lat: 47.0378395, lng: -122.3640304 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67d9e1a205bd4e3c72c4cae0/680fe8304415e6b356d95497_1.jpg",
+    heroEyebrow: "Graham · Elk Plain",
+    introCopy:
+      "Elk Plain is one of the small, distinct communities in Pierce County's Graham Community Plan area, along Mountain Highway (SR-7) near 224th Street East — the Elk Plain Mixed Use District, the historic Elk Plain School, and Bethel School District pathways.",
+    characteristics: {
+      medianHomeYear: "Varies by parcel — confirm with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family homes and rural lots (era and style vary by parcel)"],
+      typicalLotSize: "Varies by parcel — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers Elk Plain, one of the communities Pierce County's Graham Community Plan names within the plan area. Elk Plain is unincorporated, so zoning, permits, and site development run through Pierce County Planning & Public Works. The plan places the Elk Plain Mixed Use District and Employment Center at SR-7 and 224th Street E. Confirm sewer or septic, the water source, and school assignment for each address. Mailing addresses commonly use Spanaway, WA 98387, and listings shown are the Graham feed rather than Elk Plain-only inventory.",
+    },
+    communityOrgs: [
+      {
+        name: "Pierce County — Graham Community Plan",
+        url: "https://www.piercecountywa.gov/939/Graham",
+        context: "County community plan, adopted in 2006, that covers Graham, Elk Plain, Kapowsin, Thrift, and Rocky Ridge.",
+      },
+      {
+        name: "Pierce County Register of Historic Places",
+        url: "https://www.piercecountywa.gov/DocumentCenter/View/4089/Pierce-County-Register-of-Historic-Places?bidId=",
+        context: "Lists Elk Plain School at 22015 22nd Ave East, Spanaway, designated September 9, 1986 under Ordinance 86-84.",
+      },
+      {
+        name: "Elk Plain School of Choice — Bethel School District",
+        url: "https://epsoc.bethelsd.org/welcome/welcome",
+        context: "Public K-8 school of choice at 22015 22nd Avenue East, Spanaway — confirm every school assignment by address with the district's maps.",
+      },
+      {
+        name: "Pierce County Planning & Public Works",
+        url: "https://www.piercecountywa.gov/91/Planning-Public-Works",
+        context: "Permits, site development, and zoning for unincorporated Elk Plain parcels.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, assessed value, and property-tax records for Elk Plain parcels.",
+      },
+    ],
+    thoroughfares: [
+      "Mountain Hwy E (SR-7)",
+      "224th St E",
+      "22nd Ave E",
+      "Meridian Ave E (SR-161)",
+    ],
+    landmarks: [
+      "Elk Plain School (Pierce County Register of Historic Places)",
+      "Elk Plain School of Choice",
+      "Elk Plain Mixed Use District",
+      "Elk Plain Employment Center",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Elk Plain via SR-167 and SR-512, then south on Mountain Highway (SR-7) toward 224th Street E, or from Meridian (SR-161) west on 224th Street E. Traffic on SR-7 and turning movements near 224th Street E change showing and photography logistics, so we plan each address around its approach and daylight.",
+    adjacent: [
+      {
+        name: "Graham (Area)",
+        citySlug: "graham",
+        blurb: "Parent hub — acreage, wells and septic, and unincorporated Pierce County permitting across the wider Graham plan area.",
+      },
+      {
+        name: "Spanaway",
+        citySlug: "spanaway",
+        blurb: "Unincorporated community to the north along SR-7, with Spanaway Lake and the Mountain Highway Towne Center.",
+      },
+      {
+        name: "Kapowsin",
+        citySlug: "graham",
+        neighborhoodSlug: "kapowsin",
+        blurb: "Small rural community beside Lake Kapowsin in the same Graham Community Plan area.",
+      },
+      {
+        name: "Frederickson",
+        citySlug: "graham",
+        neighborhoodSlug: "frederickson",
+        blurb: "Unincorporated urban-growth-area community to the north with its own county plan, near Canyon Road E and 176th Street E.",
+      },
+      {
+        name: "The Country",
+        citySlug: "graham",
+        neighborhoodSlug: "the-country",
+        blurb: "Graham's covenant community of mostly 1+ acre lots east of Meridian — HOA and CC&R rules instead of open rural parcels.",
       },
     ],
     reviews: [],
