@@ -1314,7 +1314,7 @@ export const CITIES: City[] = [
       "The valley city between the Puyallup and Carbon rivers — the Foothills Trail, Orting schools, city water and sewer, and Mount Rainier lahar planning to understand before an offer.",
     // Hidden in CityHero when 0 — no invented project counts for new hubs.
     activeProjects: 0,
-    neighborhoodDirectory: ["Downtown Orting"],
+    neighborhoodDirectory: ["Downtown Orting", "Village Green"],
     permittingOffice: {
       name: "City of Orting",
       url: "https://www.cityoforting.org/",
@@ -7889,6 +7889,101 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         citySlug: "graham",
         neighborhoodSlug: "the-country",
         blurb: "Graham's covenant community of mostly 1+ acre lots east of Meridian — HOA and CC&R rules instead of open rural parcels.",
+      },
+    ],
+    reviews: [],
+  },
+  {
+    slug: "village-green",
+    citySlug: "orting",
+    name: "Village Green",
+    // ZIP 98360 is the City of Orting's ZIP, not Village Green-only. Listings
+    // on this page therefore reflect the wider Orting feed; confirm the
+    // address, HOA documents, zoning, and utilities on the parcel.
+    zipCodes: ["98360"],
+    // Geo anchor: "Village Green at Orting" neighbourhood node,
+    // OpenStreetMap Nominatim. Inside Orting city per Census TIGERweb.
+    // Not a boundary.
+    geo: { lat: 47.1091876, lng: -122.2260112 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67d9e1a205bd4e3c72c4cae0/67e5f1f692b6e8f42f5bf2a0_1.jpg",
+    heroEyebrow: "Orting · Village Green",
+    introCopy:
+      "Village Green is a planned unit development neighborhood in north Orting near the Puyallup River — HOA-maintained Village Green mini-parks, Williams Park beside the Foothills Trail, and Village Green Wetlands Park, where neighborhood comps beat any citywide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Planned unit development homes (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers the Village Green neighborhood inside Orting city limits. ZIP 98360 covers the whole city, not Village Green alone, and listings shown are the Orting feed rather than Village Green-only inventory. The city's parks plan describes Village Green as a planned unit development whose private parks are maintained by a homeowners' association, so review HOA documents. Confirm zoning, city water and sewer (including any STEP tank), flood and lahar standing, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "City of Orting — Parks, Trails & Open Space Plan (2022)",
+        url: "https://www.cityoforting.org/home/showpublisheddocument/3821/637884025196300000",
+        context: "Describes the Village Green planned unit development, its HOA-maintained mini-parks, and Williams Park, a trailside park dedicated to the city.",
+      },
+      {
+        name: "City of Orting — Shoreline Master Program",
+        url: "https://fortress.wa.gov/ecy/ezshare/SEA/FinalSMPs/PierceCounty/Orting/OrtingSMPSept2019.pdf",
+        context: "Describes Village Green Wetlands Park near the north city limits along the Puyallup River, adjacent to the Village Green neighborhood.",
+      },
+      {
+        name: "Pierce County Parks — Foothills Trail (McMillin to Orting)",
+        url: "https://www.piercecountywa.gov/2340/McMillin-to-Orting",
+        context: "A 2.3-mile paved trail section, mostly beside SR-162, with the Orting trailhead in Orting City Park.",
+      },
+      {
+        name: "City of Orting — Planning Department",
+        url: "https://www.cityoforting.org/government/community-development-department/planning-department",
+        context: "Permits, zoning, and land-use review for addresses inside Orting city limits.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for Village Green addresses.",
+      },
+    ],
+    thoroughfares: [
+      "SR-162",
+      "Washington Ave",
+    ],
+    landmarks: [
+      "Village Green Park",
+      "Village Green Crescent Park",
+      "Williams Park",
+      "Village Green Wetlands Park",
+      "Foothills Trail",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Village Green via SR-410 to SR-162 south through Sumner and McMillin, then into north Orting. Valley traffic on SR-162 and trail use around Williams Park and the Foothills Trail change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Orting (City)",
+        citySlug: "orting",
+        blurb: "The valley city that hosts Village Green — a helpful citywide view before you zoom into the north-end neighborhood near the Puyallup River.",
+      },
+      {
+        name: "Downtown Orting",
+        citySlug: "orting",
+        neighborhoodSlug: "downtown-orting",
+        blurb: "Orting's historic center along Washington Avenue, with Main City Park and the Foothills Trail.",
+      },
+      {
+        name: "Alderton",
+        citySlug: "puyallup",
+        neighborhoodSlug: "alderton",
+        blurb: "The valley community to the north on SR-162, for buyers comparing Orting neighborhoods with Alderton and river-road parcels.",
+      },
+      {
+        name: "Sumner",
+        citySlug: "sumner",
+        blurb: "The valley city farther north, with Main Street and Sounder access, a common cross-shop off SR-162.",
+      },
+      {
+        name: "Bonney Lake",
+        citySlug: "bonney-lake",
+        blurb: "The plateau city to the west, for buyers comparing Orting valley neighborhoods with Bonney Lake plats.",
       },
     ],
     reviews: [],

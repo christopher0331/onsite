@@ -8,7 +8,7 @@ import type { City, Neighborhood } from "./types";
  *
  * Adding a city or neighborhood without an entry here fails the build.
  */
-export const SERVICE_AREA_META_UPDATED_AT = "2026-12-19";
+export const SERVICE_AREA_META_UPDATED_AT = "2026-12-21";
 
 const HUB_META: Record<string, string> = {
   auburn:
@@ -178,6 +178,8 @@ const NEIGHBORHOOD_META: Record<string, string> = {
     "Roy Town Center homes on SR-507 near City Hall and Roy City Park in 98580. City water, septic checks, live NWMLS listings.",
   "orting/downtown-orting":
     "Downtown Orting homes near Main City Park and the Foothills Trail in 98360. City permits, Orting schools, live NWMLS listings.",
+  "orting/village-green":
+    "Village Green Orting homes in north Orting near the Puyallup River in 98360. HOA mini-parks, Williams Park, Foothills Trail, city permits, live listings.",
 };
 
 function neighborhoodKey(citySlug: string, neighborhoodSlug: string): string {

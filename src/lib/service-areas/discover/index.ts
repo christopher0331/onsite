@@ -10,6 +10,7 @@ import { spanawayLakeDiscover } from "./spanaway-lake";
 import { mountainHighwayTowneCenterDiscover } from "./mountain-highway-towne-center";
 import { royTownCenterDiscover } from "./roy-town-center";
 import { downtownOrtingDiscover } from "./downtown-orting";
+import { villageGreenDiscover } from "./village-green";
 import { miltonDiscover } from "./milton";
 import { auburnDiscover } from "./auburn";
 import { buckleyDiscover } from "./buckley";
@@ -95,6 +96,7 @@ const DISCOVER: Record<string, ServiceAreaDiscover> = {
   [mountainHighwayTowneCenterDiscover.slug]: mountainHighwayTowneCenterDiscover,
   [royTownCenterDiscover.slug]: royTownCenterDiscover,
   [downtownOrtingDiscover.slug]: downtownOrtingDiscover,
+  [villageGreenDiscover.slug]: villageGreenDiscover,
   [miltonDiscover.slug]: miltonDiscover,
   [auburnDiscover.slug]: auburnDiscover,
   [buckleyDiscover.slug]: buckleyDiscover,
