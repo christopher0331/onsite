@@ -282,6 +282,7 @@ export const CITIES: City[] = [
       "Panorama West",
       "Panorama Heights",
       "Prairie Ridge",
+      "Downtown Bonney Lake",
     ],
     permittingOffice: {
       name: "City of Bonney Lake — Community Development",
@@ -7889,6 +7890,108 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         citySlug: "graham",
         neighborhoodSlug: "the-country",
         blurb: "Graham's covenant community of mostly 1+ acre lots east of Meridian — HOA and CC&R rules instead of open rural parcels.",
+      },
+    ],
+    reviews: [],
+  },
+  {
+    slug: "downtown-bonney-lake",
+    citySlug: "bonney-lake",
+    name: "Downtown Bonney Lake",
+    // ZIP 98391 covers all of Bonney Lake and surrounding plateau areas, not
+    // Downtown Bonney Lake alone. Listings on this page therefore reflect the
+    // wider Bonney Lake feed; confirm the address, zoning, and utilities.
+    zipCodes: ["98391"],
+    // Geo anchor: "Bonney Lake City Hall" (Justice & Municipal Center, 9002
+    // Main Street East), OpenStreetMap Nominatim. Inside Bonney Lake city per
+    // Census TIGERweb. Not a boundary.
+    geo: { lat: 47.1757054, lng: -122.1836602 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67ad0482477bce360af7c269/67e16372192203004a84a865_We%20Help%20You%20Sell%20Your%20Home%20-%20Pierce%20County.jpg",
+    heroEyebrow: "Bonney Lake · Downtown Bonney Lake",
+    introCopy:
+      "Downtown Bonney Lake is the city's designated civic and mixed-use center along SR-410 — the Justice & Municipal Center, Bonney Lake Library, and Sound Transit Park-and-Ride, where street-level comps beat any citywide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family, multifamily, and mixed-use (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers Downtown Bonney Lake inside city limits. ZIP 98391 covers all of Bonney Lake, not Downtown alone, and listings shown are the Bonney Lake feed rather than Downtown-only inventory. The Centers Plan shows Downtown mixing Downtown Core (DC), Downtown Mixed (DM), Commercial (C2), Public Facility (PF), and High Density Residential (R3) zones, so confirm zoning, municipal utilities or septic status, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "City of Bonney Lake — Centers Plan (Chapter 3: Downtown)",
+        url: "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_15292413/File/Planning/Comprehensive%20Plan/BonneyLake_CentersPlan_FINAL_20171218%20-%20Reduced%20File%20Size.pdf",
+        context: "Describes Downtown as the civic, cultural, and social heart of Bonney Lake, with mixed-use core policies, civic campus goals, and Fennel Creek Trail links.",
+      },
+      {
+        name: "City of Bonney Lake — Envision Bonney Lake Comprehensive Plan",
+        url: "https://www.bonneylake.gov/285/Comprehensive-Plan",
+        context: "City comprehensive plan page covering the 2025 update and long-range land-use policies.",
+      },
+      {
+        name: "Sound Transit — Bonney Lake Park-and-Ride & Route 596",
+        url: "https://www.soundtransit.org/ride-with-us/routes-schedules/596",
+        context: "356-space park-and-ride at 184th Ave E & SR 410 served by ST Express Route 596 to Sumner Sounder Station.",
+      },
+      {
+        name: "Bonney Lake Pierce County Library",
+        url: "https://mypcls.org/visit-the-library/locations-hours/",
+        context: "Pierce County Library System branch at 18501 90th St. E., Bonney Lake, WA 98391.",
+      },
+      {
+        name: "City of Bonney Lake — Permit Center",
+        url: "https://www.bonneylake.gov/260/Permit-Center",
+        context: "Building permits, zoning confirmation, and land-use review for Downtown Bonney Lake addresses.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for Bonney Lake parcels.",
+      },
+    ],
+    thoroughfares: [
+      "SR-410",
+      "Main St E",
+      "184th Ave E",
+      "186th Ave E",
+      "88th St E",
+      "90th St E",
+    ],
+    landmarks: [
+      "Bonney Lake Justice & Municipal Center",
+      "Bonney Lake Pierce County Library",
+      "Bonney Lake Park-and-Ride (Route 596)",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Downtown Bonney Lake in minutes via SR-410 and Main Street E or 184th Avenue E. Peak-hour SR-410 traffic and commuter activity around the Park-and-Ride and civic campus change showing logistics, so we plan each address around its street approach.",
+    adjacent: [
+      {
+        name: "Bonney Lake (City)",
+        citySlug: "bonney-lake",
+        blurb: "The plateau city that hosts Downtown Bonney Lake — a helpful citywide view before zooming into the SR-410 civic core.",
+      },
+      {
+        name: "Sky Island",
+        citySlug: "bonney-lake",
+        neighborhoodSlug: "sky-island",
+        blurb: "Established plateau HOA neighborhood with valley and Mount Rainier views just south of Downtown.",
+      },
+      {
+        name: "Tehaleh",
+        citySlug: "bonney-lake",
+        neighborhoodSlug: "tehaleh",
+        blurb: "Bonney Lake's master-planned community with newer construction, trails, and HOA design standards.",
+      },
+      {
+        name: "Lake Tapps",
+        citySlug: "lake-tapps",
+        blurb: "Reservoir-side living and Allan Yorke Park a short drive north from the SR-410 corridor.",
+      },
+      {
+        name: "Sumner",
+        citySlug: "sumner",
+        blurb: "Valley town down SR-410 with historic Main Street and the Sounder rail station served by Route 596.",
       },
     ],
     reviews: [],

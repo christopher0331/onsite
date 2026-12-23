@@ -33,6 +33,7 @@ import { aldertonArticle } from "./alderton";
 import { southHillArticle } from "./south-hill";
 import { tehalehArticle } from "./tehaleh";
 import { prairieRidgeArticle } from "./prairie-ridge";
+import { downtownBonneyLakeArticle } from "./downtown-bonney-lake";
 import { bridgeHillArticle } from "./bridge-hill";
 import { downtownSumnerArticle } from "./downtown-sumner";
 import { northSumnerArticle } from "./north-sumner";
@@ -118,6 +119,7 @@ const ARTICLES: Record<string, ServiceAreaArticle> = {
   [southHillArticle.slug]: southHillArticle,
   [tehalehArticle.slug]: tehalehArticle,
   [prairieRidgeArticle.slug]: prairieRidgeArticle,
+  [downtownBonneyLakeArticle.slug]: downtownBonneyLakeArticle,
   [bridgeHillArticle.slug]: bridgeHillArticle,
   [downtownSumnerArticle.slug]: downtownSumnerArticle,
   [northSumnerArticle.slug]: northSumnerArticle,
