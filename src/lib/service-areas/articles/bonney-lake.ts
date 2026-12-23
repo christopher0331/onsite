@@ -5,8 +5,8 @@ export const bonneyLakeArticle: ServiceAreaArticle = {
   title: "Buying, Selling, and Living in Bonney Lake, WA",
   excerpt:
     "What buying, selling, and living in Bonney Lake really involves — Tehaleh and plateau neighborhoods, Lake Tapps shoreline pockets, schools, septic vs sewer, permits, and SR-410 commute patterns.",
-  updatedAt: "2026-11-25",
-  bodyMarkdown: `Bonney Lake sits on the eastern Pierce County plateau, with ZIP 98391 covering a mix of Lake Tapps shoreline, island-adjacent pockets, and upland neighborhoods like Tehaleh, Sky Island, [Quiet Water](/service-areas/bonney-lake/quiet-water), Panorama West, [Panorama Heights](/service-areas/bonney-lake/panorama-heights), and unincorporated [Prairie Ridge](/service-areas/bonney-lake/prairie-ridge). Buyers comparing [Bonney Lake homes for sale](/listings?city=Bonney%20Lake&state=WA) quickly see how reservoir-side living feels different from a newer master-planned street or a quiet hilltop view lot.
+  updatedAt: "2026-12-23",
+  bodyMarkdown: `Bonney Lake sits on the eastern Pierce County plateau, with ZIP 98391 covering a mix of Lake Tapps shoreline, island-adjacent pockets, and upland neighborhoods like Tehaleh, Sky Island, [Quiet Water](/service-areas/bonney-lake/quiet-water), Panorama West, [Panorama Heights](/service-areas/bonney-lake/panorama-heights), unincorporated [Prairie Ridge](/service-areas/bonney-lake/prairie-ridge), and the civic core of [Downtown Bonney Lake](/service-areas/bonney-lake/downtown-bonney-lake) along SR-410. Buyers comparing [Bonney Lake homes for sale](/listings?city=Bonney%20Lake&state=WA) quickly see how reservoir-side living feels different from a newer master-planned street or a quiet hilltop view lot.
 
 The [City of Bonney Lake](https://www.bonneylake.gov/) is the practical starting point for services, parks, and municipal rules that shape day-to-day ownership. Waterfront and near-water properties often add shoreline review, dock rights, and HOA rules that a conventional city lot may not have — so it pays to understand those layers before you write an offer or set a list price.
 
