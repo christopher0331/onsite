@@ -8,7 +8,7 @@ import type { City, Neighborhood } from "./types";
  *
  * Adding a city or neighborhood without an entry here fails the build.
  */
-export const SERVICE_AREA_META_UPDATED_AT = "2026-12-23";
+export const SERVICE_AREA_META_UPDATED_AT = "2026-12-25";
 
 const HUB_META: Record<string, string> = {
   auburn:
@@ -178,6 +178,8 @@ const NEIGHBORHOOD_META: Record<string, string> = {
     "Mountain Highway Towne Center homes near 204th St E and the Spanaway Transit Center in 98387. County permits, Bethel schools, live listings.",
   "roy/roy-town-center":
     "Roy Town Center homes on SR-507 near City Hall and Roy City Park in 98580. City water, septic checks, live NWMLS listings.",
+  "roy/mckenna-meadows":
+    "McKenna Meadows homes in southern Roy, a subdivision with HOA-managed open space in 98580. City water, septic and HOA checks, live NWMLS listings.",
   "orting/downtown-orting":
     "Downtown Orting homes near Main City Park and the Foothills Trail in 98360. City permits, Orting schools, live NWMLS listings.",
 };

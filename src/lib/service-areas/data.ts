@@ -1409,7 +1409,7 @@ export const CITIES: City[] = [
       "A small south Pierce County city beside Joint Base Lewis-McChord, incorporated in 1908 — city water, on-site septic, SR-507 traffic, and Bethel School District pathways shape every sale.",
     // Hidden in CityHero when 0 — no invented project counts for new hubs.
     activeProjects: 0,
-    neighborhoodDirectory: ["Roy Town Center"],
+    neighborhoodDirectory: ["Roy Town Center", "McKenna Meadows"],
     permittingOffice: {
       name: "City of Roy",
       url: "https://cityofroywa.us/",
@@ -7610,6 +7610,95 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Graham",
         citySlug: "graham",
         blurb: "The larger unincorporated area to the east, for buyers comparing in-town Roy lots with Graham acreage.",
+      },
+    ],
+    reviews: [],
+  },
+
+  {
+    slug: "mckenna-meadows",
+    citySlug: "roy",
+    name: "McKenna Meadows",
+    // ZIP 98580 is the City of Roy's ZIP, not McKenna Meadows-only. Listings
+    // on this page therefore reflect the wider Roy feed; confirm the
+    // address, city limits, HOA, water source, and septic status on the parcel.
+    zipCodes: ["98580"],
+    // Geo anchor: "McKenna Meadows" residential area, OpenStreetMap Nominatim
+    // (46.9882239, -122.5427069). Census TIGERweb places this point inside
+    // Roy city. Not a boundary.
+    geo: { lat: 46.9882239, lng: -122.5427069 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67d9e1a205bd4e3c72c4cae0/680fe409428a57e5320586a0_1.jpg",
+    heroEyebrow: "Roy · McKenna Meadows",
+    introCopy:
+      "McKenna Meadows is a residential subdivision in the southern part of Roy, developed under Pierce County before annexation — HOA-managed private open space, subdivision drainage, and street-level comps in ZIP 98580.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family subdivision homes (era and style vary by address)"],
+      typicalLotSize: "Varies by lot — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers the McKenna Meadows subdivision in Roy. The City of Roy's 2024 Comprehensive Plan says it was permitted and developed under Pierce County jurisdiction before annexation, and that its private open space tracts are managed by the neighborhood homeowners' association. ZIP 98580 covers the whole city. Confirm city limits, HOA documents, the water source, septic records, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "City of Roy — 2024 Comprehensive Plan (adopted)",
+        url: "https://cityofroywa.us/wp-content/uploads/2025/08/2024-12-09RoyComprehensivePlanAdopted.pdf",
+        context: "Plan adopted December 9, 2024. It names McKenna Meadows among the residential developments permitted and developed under Pierce County before annexation, with HOA-managed private open space tracts.",
+      },
+      {
+        name: "City of Roy — Oakview Preliminary Plat hearing notice",
+        url: "https://cityofroywa.us/wp-content/uploads/2024/01/RMD-Notice-of-Public-hearing-for-Oakview-Plat-and-Variances.pdf",
+        context: "Describes the Oakview Preliminary Plat site as abutting 292nd Street South, west of the Oakview Heights Addition, and north of McKenna Meadows.",
+      },
+      {
+        name: "South Pierce Fire & Rescue",
+        url: "https://www.southpiercefire.org/",
+        context: "Fire District 17 serves Roy from its station at 302 McNaught Street.",
+      },
+      {
+        name: "Bethel School District",
+        url: "https://bethelsd.org/",
+        context: "Serves the entire City of Roy. Confirm school assignment by address with the district boundary maps.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, lot size, assessed value, and property-tax records for McKenna Meadows addresses.",
+      },
+    ],
+    thoroughfares: [
+      "SR-507",
+      "292nd Street South",
+    ],
+    landmarks: [
+      "McKenna Meadows private open space",
+      "Roy City Park",
+      "Roy Elementary School",
+      "Roy City Hall",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach McKenna Meadows via SR-410 and SR-512 or I-5 south, then SR-507 through Roy toward the southern end of the city. JBLM commute traffic on SR-507 and the lack of signalized intersections in town change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Roy (City)",
+        citySlug: "roy",
+        blurb: "The small south Pierce County city that includes McKenna Meadows — a helpful citywide view before you zoom into the subdivision.",
+      },
+      {
+        name: "Roy Town Center",
+        citySlug: "roy",
+        neighborhoodSlug: "roy-town-center",
+        blurb: "The historic core of Roy on SR-507, with City Hall and Roy City Park on Muck Creek, for buyers comparing subdivision homes with in-town streets.",
+      },
+      {
+        name: "Spanaway",
+        citySlug: "spanaway",
+        blurb: "The unincorporated community to the north, for buyers comparing Roy subdivision lots with Spanaway streets.",
+      },
+      {
+        name: "Graham",
+        citySlug: "graham",
+        blurb: "The larger unincorporated area to the east, for buyers comparing Roy subdivision lots with Graham acreage.",
       },
     ],
     reviews: [],
