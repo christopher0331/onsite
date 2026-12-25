@@ -9,6 +9,7 @@ import { edgewoodTownCenterDiscover } from "./edgewood-town-center";
 import { spanawayLakeDiscover } from "./spanaway-lake";
 import { mountainHighwayTowneCenterDiscover } from "./mountain-highway-towne-center";
 import { royTownCenterDiscover } from "./roy-town-center";
+import { mckennaMeadowsDiscover } from "./mckenna-meadows";
 import { downtownOrtingDiscover } from "./downtown-orting";
 import { miltonDiscover } from "./milton";
 import { auburnDiscover } from "./auburn";
@@ -95,6 +96,7 @@ const DISCOVER: Record<string, ServiceAreaDiscover> = {
   [spanawayLakeDiscover.slug]: spanawayLakeDiscover,
   [mountainHighwayTowneCenterDiscover.slug]: mountainHighwayTowneCenterDiscover,
   [royTownCenterDiscover.slug]: royTownCenterDiscover,
+  [mckennaMeadowsDiscover.slug]: mckennaMeadowsDiscover,
   [downtownOrtingDiscover.slug]: downtownOrtingDiscover,
   [miltonDiscover.slug]: miltonDiscover,
   [auburnDiscover.slug]: auburnDiscover,
