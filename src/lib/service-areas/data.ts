@@ -1204,7 +1204,7 @@ export const CITIES: City[] = [
       "Unincorporated Pierce County beside Spanaway Lake and Joint Base Lewis-McChord — county permits, water-purveyor and sewer-or-septic checks, and Bethel School District pathways come before pricing.",
     // Hidden in CityHero when 0 — no invented project counts for new hubs.
     activeProjects: 0,
-    neighborhoodDirectory: ["Spanaway Lake", "Mountain Highway Towne Center"],
+    neighborhoodDirectory: ["Spanaway Lake", "Mountain Highway Towne Center", "Sprinker Towne Center"],
     permittingOffice: {
       name: "Pierce County Development Center",
       url: "https://www.piercecountywa.gov/applyforapermit",
@@ -7786,6 +7786,96 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Roy",
         citySlug: "roy",
         blurb: "The small south Pierce County city to the southwest on SR-507, for buyers comparing Spanaway streets with Roy's historic core.",
+      },
+      {
+        name: "Graham",
+        citySlug: "graham",
+        blurb: "The larger unincorporated area to the east and south, for buyers comparing Towne Center streets with Graham acreage and plateau streets.",
+      },
+    ],
+    reviews: [],
+  },
+
+  {
+    slug: "sprinker-towne-center",
+    citySlug: "spanaway",
+    name: "Sprinker Towne Center",
+    // ZIP 98387 is the Spanaway CDP ZIP, not Towne Center-only. Listings
+    // on this page therefore reflect the wider Spanaway feed; confirm the
+    // address, zoning, and utilities on the parcel.
+    zipCodes: ["98387"],
+    // Geo anchor: "Sprinker Recreation Center" way, OpenStreetMap Nominatim.
+    // Pierce County's plan names Sprinker Recreation Center among the major
+    // nearby amenities of the Sprinker Towne Center. Not a boundary.
+    geo: { lat: 47.1241319, lng: -122.4401034 },
+    heroImage: "/blog/aerial-pierce-county-suburb-mount-rainier.webp",
+    heroEyebrow: "Spanaway · Sprinker Towne Center",
+    introCopy:
+      "Sprinker Towne Center is the designated Towne Center in Spanaway around Military Road South and 152nd Street East — near Sprinker Recreation Center, Spanaway Park, Lake Spanaway Golf Course, and Marymount, where street-level comps beat any area-wide average.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family homes and commercial uses (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers the Sprinker Towne Center, the designated Towne Center that Pierce County's Parkland-Spanaway-Midland Communities Plan places along SR-7 around Military Road South/152nd Street East and lists under Spanaway in its commercial revitalization priorities. ZIP 98387 is used for the Spanaway feed, not the Towne Center alone. Confirm county zoning, the water purveyor, sewer or septic status, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "Pierce County — Parkland-Spanaway-Midland Communities Plan",
+        url: "https://www.piercecountywa.gov/DocumentCenter/View/38490/ADOPTED-Parkland-Spanaway-Midland-Communities-Plan",
+        context: "Lists three Towne Centers along SR-7, around Garfield Street South, Military Road South/152nd Street East, and 204th Street East, and lists Sprinker TCTR under Spanaway for commercial revitalization.",
+      },
+      {
+        name: "Pierce County Parks — Sprinker Recreation Center",
+        url: "https://www.piercecountywa.gov/1310/Sprinker-Recreation-Center",
+        context: "County recreation center at 521 Military Road S., named by the plan among the major nearby amenities of the Sprinker Towne Center.",
+      },
+      {
+        name: "Pierce County Development Center",
+        url: "https://www.piercecountywa.gov/applyforapermit",
+        context: "Zoning, building permits, and site development for unincorporated Spanaway parcels.",
+      },
+      {
+        name: "Bethel School District",
+        url: "https://bethelsd.org/",
+        context: "Headquartered at 516 176th Street East in Spanaway — confirm every school assignment by address.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for unincorporated Pierce County, including Spanaway addresses.",
+      },
+    ],
+    thoroughfares: [
+      "Pacific Avenue (SR-7)",
+      "Military Road South",
+      "152nd Street East",
+    ],
+    landmarks: [
+      "Sprinker Recreation Center",
+      "Spanaway Park",
+      "Lake Spanaway Golf Course",
+      "LeMay Collections at Marymount",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Sprinker Towne Center via SR-410 and SR-161 or SR-167 to SR-512, then south on Pacific Avenue (SR-7) toward Military Road South and 152nd Street East. Traffic on Pacific Avenue, turning movements at Military Road South and 152nd Street East, and event traffic around Sprinker Recreation Center and Spanaway Park change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Spanaway (Community)",
+        citySlug: "spanaway",
+        blurb: "The unincorporated community that hosts the Sprinker Towne Center — a helpful area-wide view before you zoom into streets near Military Road South and 152nd Street East.",
+      },
+      {
+        name: "Spanaway Lake",
+        citySlug: "spanaway",
+        neighborhoodSlug: "spanaway-lake",
+        blurb: "The lake area nearby, with Spanaway Park and Sprinker Recreation Center, for buyers comparing Towne Center streets with lake-area homes.",
+      },
+      {
+        name: "Mountain Highway Towne Center",
+        citySlug: "spanaway",
+        neighborhoodSlug: "mountain-highway-towne-center",
+        blurb: "The designated Towne Center farther south on Mountain Highway (SR-7) near 204th Street East, for buyers comparing Spanaway's two Towne Centers.",
       },
       {
         name: "Graham",
