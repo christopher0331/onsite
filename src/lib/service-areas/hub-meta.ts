@@ -8,7 +8,7 @@ import type { City, Neighborhood } from "./types";
  *
  * Adding a city or neighborhood without an entry here fails the build.
  */
-export const SERVICE_AREA_META_UPDATED_AT = "2026-12-23";
+export const SERVICE_AREA_META_UPDATED_AT = "2026-12-29";
 
 const HUB_META: Record<string, string> = {
   auburn:
@@ -176,6 +176,8 @@ const NEIGHBORHOOD_META: Record<string, string> = {
     "Spanaway Lake homes by Spanaway Park in unincorporated 98387. County permits, Bethel schools, live NWMLS listings.",
   "spanaway/mountain-highway-towne-center":
     "Mountain Highway Towne Center homes near 204th St E and the Spanaway Transit Center in 98387. County permits, Bethel schools, live listings.",
+  "spanaway/sprinker-towne-center":
+    "Sprinker Towne Center homes near Military Rd S, 152nd St E, and Sprinker Recreation Center in Spanaway. County permits, Bethel schools, live listings.",
   "roy/roy-town-center":
     "Roy Town Center homes on SR-507 near City Hall and Roy City Park in 98580. City water, septic checks, live NWMLS listings.",
   "orting/downtown-orting":
