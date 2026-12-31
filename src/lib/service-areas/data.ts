@@ -838,7 +838,7 @@ export const CITIES: City[] = [
     heroIntro:
       "Graham is acreage country — unincorporated Pierce County where lot size, outbuildings, and well/septic standing drive value as much as finished square footage. Our comp models here are parcel-first, not house-first.",
     activeProjects: 6,
-    neighborhoodDirectory: ["The Country", "Kapowsin", "Frederickson", "Elk Plain"],
+    neighborhoodDirectory: ["The Country", "Kapowsin", "Frederickson", "Elk Plain", "Thrift"],
     permittingOffice: {
       name: "Pierce County Planning & Public Works",
       url: "https://www.piercecountywa.gov/91/Planning-Public-Works",
@@ -8082,6 +8082,94 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Sumner",
         citySlug: "sumner",
         blurb: "Valley town down SR-410 with historic Main Street and the Sounder rail station served by Route 596.",
+      },
+    ],
+    reviews: [],
+  },
+  {
+    slug: "thrift",
+    citySlug: "graham",
+    name: "Thrift",
+    // ZIP 98338 is the Graham hub ZIP. The Thrift point mapped by
+    // OpenStreetMap is in ZCTA 98338 and the Graham CDP (Census TIGERweb
+    // and Census geocoder). Listings use the Graham feed.
+    zipCodes: ["98338"],
+    // Geo anchor: "Thrift" hamlet node, OpenStreetMap Nominatim
+    // (47.0526017, -122.2523383). Census places it in the Graham CDP and
+    // ZCTA 98338. Not a boundary.
+    geo: { lat: 47.0526017, lng: -122.2523383 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67d9e1a205bd4e3c72c4cae0/680fe8304415e6b356d95497_1.jpg",
+    heroEyebrow: "Graham · Thrift",
+    introCopy:
+      "Thrift is one of the small, distinct communities in Pierce County's Graham Community Plan area, at Orting-Kapowsin Highway and 224th Street East — a rural neighborhood center with a logging and hop-growing history, where street-level comps beat any area-wide average.",
+    characteristics: {
+      medianHomeYear: "Varies by parcel — confirm with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family homes and rural lots (era and style vary by parcel)"],
+      typicalLotSize: "Varies by parcel — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers Thrift, one of the communities Pierce County's Graham Community Plan names within the plan area, at Orting-Kapowsin Highway and 224th Street East. Thrift is unincorporated, so zoning, permits, and site development run through Pierce County Planning & Public Works. Confirm zoning, the water source, septic records, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "Pierce County — Graham Community Plan",
+        url: "https://www.piercecountywa.gov/DocumentCenter/View/38487/ADOPTED-Graham-Community-Plan?bidId=",
+        context: "County community plan that names Thrift among the plan area's small, distinct communities and places the Thrift Rural Neighborhood Center at Orting-Kapowsin Highway and 224th St. E.",
+      },
+      {
+        name: "Graham Pierce County Library",
+        url: "https://mypcls.org/visit-the-library/locations-hours/",
+        context: "Pierce County Library System branch at 9202 224th St. E., Graham, WA 98338.",
+      },
+      {
+        name: "Kapowsin Elementary — Bethel School District",
+        url: "https://kes.bethelsd.org/welcome/about-us",
+        context: "Bethel School District elementary school at 10412 264th Street East — confirm every school assignment by address.",
+      },
+      {
+        name: "Pierce County Planning & Public Works",
+        url: "https://www.piercecountywa.gov/91/Planning-Public-Works",
+        context: "Permits, site development, and zoning for unincorporated Thrift parcels.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, assessed value, and property-tax records for Thrift parcels.",
+      },
+    ],
+    thoroughfares: [
+      "Orting-Kapowsin Highway",
+      "224th St E",
+    ],
+    landmarks: [
+      "Thrift Rural Neighborhood Center",
+      "Graham Pierce County Library",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach Thrift via SR-410 and SR-162 toward Orting, then south on the Orting-Kapowsin Highway, or from Meridian (SR-161) east on 224th Street East. Turning movements at Orting-Kapowsin Highway and 224th Street East change showing logistics, so we schedule each address around its approach.",
+    adjacent: [
+      {
+        name: "Graham (Area)",
+        citySlug: "graham",
+        blurb: "Parent hub — acreage, wells and septic, and unincorporated Pierce County permitting across the wider Graham plan area.",
+      },
+      {
+        name: "Kapowsin",
+        citySlug: "graham",
+        neighborhoodSlug: "kapowsin",
+        blurb: "Small rural community beside Lake Kapowsin in the same Graham Community Plan area, south along the Orting-Kapowsin Highway.",
+      },
+      {
+        name: "Elk Plain",
+        citySlug: "graham",
+        neighborhoodSlug: "elk-plain",
+        blurb: "Community on the plan area's western edge along Mountain Highway (SR-7), for buyers comparing rural Thrift parcels with SR-7 corridor streets.",
+      },
+      {
+        name: "The Country",
+        citySlug: "graham",
+        neighborhoodSlug: "the-country",
+        blurb: "Graham's covenant community of mostly 1+ acre lots east of Meridian — HOA and CC&R rules instead of open rural parcels.",
       },
     ],
     reviews: [],
