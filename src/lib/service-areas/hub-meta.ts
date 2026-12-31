@@ -8,7 +8,7 @@ import type { City, Neighborhood } from "./types";
  *
  * Adding a city or neighborhood without an entry here fails the build.
  */
-export const SERVICE_AREA_META_UPDATED_AT = "2026-12-29";
+export const SERVICE_AREA_META_UPDATED_AT = "2026-12-31";
 
 const HUB_META: Record<string, string> = {
   auburn:
@@ -106,6 +106,8 @@ const NEIGHBORHOOD_META: Record<string, string> = {
     "Frederickson homes near Canyon Road E and Cross Park in unincorporated Pierce County. Bethel schools, sewer vs. septic checks, live NWMLS listings.",
   "graham/elk-plain":
     "Elk Plain homes along Mountain Highway (SR-7) near 224th St E in the Graham plan area. Historic Elk Plain School, county permits, Bethel schools, live listings.",
+  "graham/thrift":
+    "Thrift homes at Orting-Kapowsin Hwy and 224th St E in the Graham plan area, 98338. Rural neighborhood center, county permits, wells and septic, live listings.",
   "seattle/ballard":
     "Ballard Seattle homes near Market Street, the Locks, and Golden Gardens in 98107–98117. Street-level comps, Seattle Public Schools, live NWMLS listings.",
   "tacoma/north-end":

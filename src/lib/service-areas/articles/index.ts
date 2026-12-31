@@ -46,6 +46,7 @@ import { theCountryArticle } from "./the-country";
 import { kapowsinArticle } from "./kapowsin";
 import { fredericksonArticle } from "./frederickson";
 import { elkPlainArticle } from "./elk-plain";
+import { thriftArticle } from "./thrift";
 import { ballardArticle } from "./ballard";
 import { northEndArticle } from "./north-end";
 import { hilltopArticle } from "./hilltop";
@@ -133,6 +134,7 @@ const ARTICLES: Record<string, ServiceAreaArticle> = {
   [kapowsinArticle.slug]: kapowsinArticle,
   [fredericksonArticle.slug]: fredericksonArticle,
   [elkPlainArticle.slug]: elkPlainArticle,
+  [thriftArticle.slug]: thriftArticle,
   [ballardArticle.slug]: ballardArticle,
   [northEndArticle.slug]: northEndArticle,
   [hilltopArticle.slug]: hilltopArticle,
