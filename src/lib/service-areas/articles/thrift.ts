@@ -12,7 +12,7 @@ The plan places Thrift at the intersection of Orting-Kapowsin Highway and 224th 
 
 Buyers often compare Thrift with the wider Graham market, with [Kapowsin](/service-areas/graham/kapowsin) to the south, and with [Elk Plain](/service-areas/graham/elk-plain) on the plan area's western edge. Active search usually starts with [Graham homes for sale](/listings?city=Graham&state=WA).
 
-> **Location check:** the Thrift point mapped by OpenStreetMap sits inside the Graham census-designated place and the 98338 ZIP Code Tabulation Area, according to the U.S. Census Bureau's TIGERweb and geocoder. Confirm the address, zoning, and school assignment for each parcel.
+> Location check: the Thrift point mapped by OpenStreetMap sits inside the Graham census-designated place and the 98338 ZIP Code Tabulation Area, according to the U.S. Census Bureau's TIGERweb and geocoder. Confirm the address, zoning, and school assignment for each parcel.
 
 ![Mount Rainier rising behind a barn, pasture, and evergreen trees in Graham, Washington](/service-areas/thrift/mount-rainier-from-graham.webp "Mount Rainier seen from Graham, Washington. Photo: brewbooks via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flickr_-_brewbooks_-_Mt_Tahoma_from_Graham.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).")
 
@@ -38,7 +38,7 @@ The plan identifies the Thrift Rural Neighborhood Center (RNC) at Orting-Kapowsi
 
 For Thrift, the plan says the properties north and south of 224th St. E. on the west side of Orting-Kapowsin Highway "are developed with more intensive uses (general store, church, mobile home park and warehouse) that were in existence before July 1, 1990." It also says the Thrift RNC has no vacant lands. The plan's desired-conditions statement says the Thrift RNC "should be retained."
 
-> **Buyer note:** the plan describes the Rural 10 (R10) designation around much of the rural plan area as primarily accommodating "low-density single-family residential, agricultural, forestry, and recreational uses." Zoning can change from parcel to parcel, so check the zone with [Pierce County Planning & Public Works](https://www.piercecountywa.gov/91/Planning-Public-Works) before counting on an ADU, animals, or a shop.
+> Buyer note: the plan describes the Rural 10 (R10) designation around much of the rural plan area as primarily accommodating "low-density single-family residential, agricultural, forestry, and recreational uses." Zoning can change from parcel to parcel, so check the zone with [Pierce County Planning & Public Works](https://www.piercecountywa.gov/91/Planning-Public-Works) before counting on an ADU, animals, or a shop.
 
 ## Schools and library
 
@@ -56,7 +56,7 @@ Thrift is unincorporated, so zoning, building permits, and site development run 
 
 The existing [Graham](/service-areas/graham) guide notes that most Graham parcels run on private wells and septic. Confirm the water source and septic system for each Thrift parcel, and pull well logs and septic records from the [Tacoma–Pierce County Health Department](https://www.tpchd.org/). Our [Pierce County septic systems guide](/blog/pierce-county-septic-systems-what-homebuyers-and-sellers-must-know-in-todays-market) explains what to request before you list or make an offer. For vacant land, our guide to [buying land in Pierce County](/blog/buying-land-in-pierce-county-graham-edgewood-checklist-for-water-septic-and-zoning) covers water, soils, and critical areas.
 
-> **Before you price:** use the [Pierce County Assessor-Treasurer](https://www.piercecountywa.gov/91/Assessor---Treasurer) for taxes, lot size, year built, and assessed value, and check the [FEMA Flood Map Service Center](https://msc.fema.gov/portal/home) for flood mapping.
+> Before you price: use the [Pierce County Assessor-Treasurer](https://www.piercecountywa.gov/91/Assessor---Treasurer) for taxes, lot size, year built, and assessed value, and check the [FEMA Flood Map Service Center](https://msc.fema.gov/portal/home) for flood mapping.
 
 ## Working with OnSite
 
