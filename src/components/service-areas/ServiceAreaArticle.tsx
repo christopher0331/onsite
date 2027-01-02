@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import type { ServiceAreaArticle as Article } from "@/lib/service-areas/articles";
 import {
   articleToc,
@@ -108,6 +109,27 @@ function BlockView({ block }: { block: ArticleBlock }) {
           </li>
         ))}
       </ol>
+    );
+  }
+
+  if (block.type === "image") {
+    return (
+      <figure className="my-2">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#f2ede6]">
+          <Image
+            src={block.src}
+            alt={block.alt}
+            fill
+            className="object-cover"
+            sizes="(max-width: 860px) 100vw, 760px"
+          />
+        </div>
+        {block.caption ? (
+          <figcaption className="mt-3 text-[13px] leading-6 text-mid-gray">
+            {renderInlineMarkdown(block.caption)}
+          </figcaption>
+        ) : null}
+      </figure>
     );
   }
 

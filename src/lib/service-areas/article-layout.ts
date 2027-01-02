@@ -10,7 +10,8 @@ export type ArticleBlock =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "quote"; text: string };
+  | { type: "quote"; text: string }
+  | { type: "image"; alt: string; src: string; caption: string };
 
 export type ArticleSection = {
   id: string;
@@ -25,6 +26,8 @@ const HEADING_RE = /^(#{2,4})\s+(\S.*)$/;
 const UL_RE = /^[-*]\s+(\S.*)$/;
 const OL_RE = /^\d+\.\s+(\S.*)$/;
 const QUOTE_RE = /^>\s?([\s\S]*)$/;
+/** Standalone figure line, same syntax as rich blog posts: ![alt](/src "caption") */
+const IMAGE_RE = /^!\[([^\]]*)\]\((\/[^\s)]+)(?:\s+"([^"]*)")?\)$/;
 
 function isBlank(line: string): boolean {
   return line.trim() === "";
@@ -40,6 +43,7 @@ export function stripMarkdownInlines(text: string): string {
 
 function blockSource(block: ArticleBlock): string {
   if (block.type === "ul" || block.type === "ol") return block.items.join(" ");
+  if (block.type === "image") return block.alt;
   return block.text;
 }
 
@@ -110,6 +114,18 @@ export function parseArticleBlocks(markdown: string): ArticleBlock[] {
       continue;
     }
 
+    const image = IMAGE_RE.exec(trimmed);
+    if (image) {
+      blocks.push({
+        type: "image",
+        alt: image[1].trim(),
+        src: image[2],
+        caption: (image[3] ?? "").trim(),
+      });
+      i += 1;
+      continue;
+    }
+
     if (QUOTE_RE.test(trimmed)) {
       const parts: string[] = [];
       while (i < lines.length && QUOTE_RE.test(lines[i].trim())) {
@@ -150,7 +166,8 @@ export function parseArticleBlocks(markdown: string): ArticleBlock[] {
         (HEADING_RE.test(next) ||
           QUOTE_RE.test(next) ||
           UL_RE.test(next) ||
-          OL_RE.test(next))
+          OL_RE.test(next) ||
+          IMAGE_RE.test(next))
       ) {
         break;
       }
