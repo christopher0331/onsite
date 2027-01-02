@@ -8,7 +8,7 @@ import type { City, Neighborhood } from "./types";
  *
  * Adding a city or neighborhood without an entry here fails the build.
  */
-export const SERVICE_AREA_META_UPDATED_AT = "2026-12-29";
+export const SERVICE_AREA_META_UPDATED_AT = "2027-01-02";
 
 const HUB_META: Record<string, string> = {
   auburn:
@@ -82,6 +82,8 @@ const NEIGHBORHOOD_META: Record<string, string> = {
     "Quiet Water Bonney Lake / Lake Tapps homes east of 214th Ave E in 98391. Dieringer schools, HOA diligence, and street-level comps, live NWMLS listings.",
   "bonney-lake/prairie-ridge":
     "Prairie Ridge homes near Prairie Ridge Dr E and 215th Ave E in unincorporated 98391. HOA, county permits, Sumner-Bonney Lake schools, live NWMLS listings.",
+  "bonney-lake/lake-tapps-center":
+    "Lake Tapps Center homes near Allan Yorke Park, the Senior Center, and West Tapps Hwy E in Bonney Lake 98391. Zoning, shoreline checks, live listings.",
   "bonney-lake/downtown-bonney-lake":
     "Downtown Bonney Lake homes near Main St E, the Library, and Sound Transit Park-and-Ride in 98391. City permits, Route 596 access, live listings.",
   "sumner/bridge-hill":

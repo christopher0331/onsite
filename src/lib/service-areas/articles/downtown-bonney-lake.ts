@@ -20,7 +20,7 @@ The plan's Goals D-1 through D-3 call for a mix of residential, commercial, offi
 
 ## Parks and trails nearby
 
-Downtown planning emphasizes non-motorized links to the Fennel Creek Trail and a civic gathering space in the Downtown Core. For lakefront recreation, [Lake Tapps](/service-areas/lake-tapps) and Allan Yorke Park sit a short drive north from the SR-410 corridor.
+Downtown planning emphasizes non-motorized links to the Fennel Creek Trail and a civic gathering space in the Downtown Core. For lakefront recreation, [Lake Tapps](/service-areas/lake-tapps) and Allan Yorke Park sit a short drive north from the SR-410 corridor, in the [Lake Tapps Center](/service-areas/bonney-lake/lake-tapps-center).
 
 ## Schools
 

@@ -35,6 +35,7 @@ import { southHillDiscover } from "./south-hill";
 import { tehalehDiscover } from "./tehaleh";
 import { prairieRidgeDiscover } from "./prairie-ridge";
 import { downtownBonneyLakeDiscover } from "./downtown-bonney-lake";
+import { lakeTappsCenterDiscover } from "./lake-tapps-center";
 import { bridgeHillDiscover } from "./bridge-hill";
 import { downtownSumnerDiscover } from "./downtown-sumner";
 import { northSumnerDiscover } from "./north-sumner";
@@ -122,6 +123,7 @@ const DISCOVER: Record<string, ServiceAreaDiscover> = {
   [tehalehDiscover.slug]: tehalehDiscover,
   [prairieRidgeDiscover.slug]: prairieRidgeDiscover,
   [downtownBonneyLakeDiscover.slug]: downtownBonneyLakeDiscover,
+  [lakeTappsCenterDiscover.slug]: lakeTappsCenterDiscover,
   [bridgeHillDiscover.slug]: bridgeHillDiscover,
   [downtownSumnerDiscover.slug]: downtownSumnerDiscover,
   [northSumnerDiscover.slug]: northSumnerDiscover,

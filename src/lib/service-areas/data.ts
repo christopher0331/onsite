@@ -283,6 +283,7 @@ export const CITIES: City[] = [
       "Panorama Heights",
       "Prairie Ridge",
       "Downtown Bonney Lake",
+      "Lake Tapps Center",
     ],
     permittingOffice: {
       name: "City of Bonney Lake — Community Development",
@@ -8082,6 +8083,100 @@ export const NEIGHBORHOODS: Neighborhood[] = [
         name: "Sumner",
         citySlug: "sumner",
         blurb: "Valley town down SR-410 with historic Main Street and the Sounder rail station served by Route 596.",
+      },
+    ],
+    reviews: [],
+  },
+  {
+    slug: "lake-tapps-center",
+    citySlug: "bonney-lake",
+    name: "Lake Tapps Center",
+    // ZIP 98391 covers all of Bonney Lake and surrounding plateau areas, not
+    // the Lake Tapps Center alone. Listings on this page therefore reflect the
+    // wider Bonney Lake feed; confirm the address, zoning, and shoreline status.
+    zipCodes: ["98391"],
+    // Geo anchor: "Allan Yorke Park", OpenStreetMap Nominatim
+    // (47.1890547, -122.1652109). Census geocoder places the point in Bonney
+    // Lake city; TIGERweb places it in ZCTA 98391. Not a boundary.
+    geo: { lat: 47.1890547, lng: -122.1652109 },
+    heroImage:
+      "https://cdn.prod.website-files.com/67ad0482477bce360af7c269/67e16372192203004a84a865_We%20Help%20You%20Sell%20Your%20Home%20-%20Pierce%20County.jpg",
+    heroEyebrow: "Bonney Lake · Lake Tapps Center",
+    introCopy:
+      "Lake Tapps Center is Bonney Lake's designated waterfront center around Allan Yorke Park, the Senior Center, and West Tapps Highway East, set amidst a residential neighborhood at the south end of Lake Tapps.",
+    characteristics: {
+      medianHomeYear: "Varies by street — confirm year built with the Pierce County Assessor-Treasurer",
+      architecturalStyles: ["Single-family and medium-density residential, with some high-density residential zoning (era and style vary by address)"],
+      typicalLotSize: "Varies by street — confirm with the Pierce County Assessor-Treasurer",
+      notes:
+        "This page covers the Lake Tapps Center designated in Bonney Lake's Centers Plan. ZIP 98391 covers all of Bonney Lake, not this center alone, and listings shown are the Bonney Lake feed. The Centers Plan's zoning summary puts 41% of the land in medium density residential, 20% in single-family residential, 9% in high density residential, and 30% in public facilities, so confirm zoning, shoreline or dock rules, and school assignment for each address.",
+    },
+    communityOrgs: [
+      {
+        name: "City of Bonney Lake — Centers Plan (Chapter 2: Lake Tapps)",
+        url: "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_15292413/File/Planning/Comprehensive%20Plan/BonneyLake_CentersPlan_FINAL_20171218%20-%20Reduced%20File%20Size.pdf",
+        context: "Describes the Lake Tapps Center as defined by connections to recreational amenities, including Lake Tapps, Allan Yorke Park, and the Senior Center, set amidst a residential neighborhood.",
+      },
+      {
+        name: "City of Bonney Lake — Parks & Trails",
+        url: "https://www.bonneylake.gov/293/Parks-Trails",
+        context: "Describes Allan Yorke Park as a 45-acre parcel at the intersection of Bonney Lake Boulevard and West Tapps Highway at the south end of Lake Tapps.",
+      },
+      {
+        name: "Bonney Lake Senior Center",
+        url: "https://www.bonneylake.gov/178/Senior-Center",
+        context: "City senior center described as nestled between Lake Tapps and Lake Debra Jane.",
+      },
+      {
+        name: "City of Bonney Lake — Permit Center",
+        url: "https://www.bonneylake.gov/260/Permit-Center",
+        context: "Building permits, zoning confirmation, and land-use review for Bonney Lake addresses.",
+      },
+      {
+        name: "Pierce County Assessor-Treasurer",
+        url: "https://www.piercecountywa.gov/91/Assessor---Treasurer",
+        context: "Parcel data, year built, assessed value, and property-tax records for Bonney Lake parcels.",
+      },
+    ],
+    thoroughfares: [
+      "West Tapps Highway E",
+      "Bonney Lake Blvd E",
+    ],
+    landmarks: [
+      "Allan Yorke Park",
+      "Bonney Lake Senior Center",
+      "Lake Tapps",
+    ],
+    dispatchCopy:
+      "From our Lake Tapps base we reach the Lake Tapps Center by West Tapps Highway East and Bonney Lake Boulevard. Summer events and park traffic at Allan Yorke Park change showing logistics, so we plan each address around its street approach.",
+    adjacent: [
+      {
+        name: "Bonney Lake (City)",
+        citySlug: "bonney-lake",
+        blurb: "The plateau city that designated the Lake Tapps Center — a helpful citywide view before zooming into the south shore of Lake Tapps.",
+      },
+      {
+        name: "Downtown Bonney Lake",
+        citySlug: "bonney-lake",
+        neighborhoodSlug: "downtown-bonney-lake",
+        blurb: "Bonney Lake's civic and mixed-use center along SR-410, linked in city plans toward the Fennel Creek Trail.",
+      },
+      {
+        name: "Quiet Water",
+        citySlug: "bonney-lake",
+        neighborhoodSlug: "quiet-water",
+        blurb: "Established HOA pocket east of 214th Avenue E near Lake Tapps in ZIP 98391.",
+      },
+      {
+        name: "Sky Island",
+        citySlug: "bonney-lake",
+        neighborhoodSlug: "sky-island",
+        blurb: "Established hillside residential pocket above the Sumner Valley in ZIP 98391.",
+      },
+      {
+        name: "Lake Tapps",
+        citySlug: "lake-tapps",
+        blurb: "The wider Lake Tapps shoreline community, including islands and waterfront neighborhoods around the reservoir.",
       },
     ],
     reviews: [],
